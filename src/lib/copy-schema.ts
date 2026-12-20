@@ -43,4 +43,8 @@ export const pageSchema = z.object({
   heading: z.string(),
   /** Shown as a visible "draft" note at the top (the privacy policy until the owner signs it off). */
   draft: z.string().optional(),
+  /** A cut-out art slot (src/lib/media.ts) beside the heading. */
+  media: z.string().optional(),
+  /** A contact sticker button near the top (/support). */
+  contact: z.object({ label: z.string(), email: z.email() }).optional(),
 });
