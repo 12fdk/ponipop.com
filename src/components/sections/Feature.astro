@@ -36,6 +36,7 @@ const { id, data, flip = false, night = false } = Astro.props;
   .grid { display: grid; gap: var(--space-4); align-items: center; }
   @media (min-width: 900px) {
     .grid { grid-template-columns: 1fr 1fr; }
-    .flip > :first-child { order: 2; }
+    /* The figure carries MediaSlot's scope id, so the selector must be global. */
+    .flip > :global(:first-child) { order: 2; }
   }
 </style>
