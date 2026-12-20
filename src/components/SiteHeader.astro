@@ -53,13 +53,19 @@ const links = [
     gap: var(--space-1) var(--space-3);
     padding-block: var(--space-2);
   }
-  /* Wordmark placeholder until the logo of issue #3 exists. */
+  /* Text wordmark until a real logo exists (#3, #21): sticker edge like the og-image wordmark. */
   .logo {
-    font-size: var(--step-2);
+    display: inline-block;
+    font-size: var(--step-3);
     font-weight: 700;
+    line-height: 1;
     text-decoration: none;
     color: var(--ink-plum);
     letter-spacing: -0.01em;
+    -webkit-text-stroke: 6px var(--white-warm);
+    paint-order: stroke fill;
+    text-shadow: 0 var(--lift) 0 var(--shadow);
+    transform: rotate(-2deg);
   }
   ul { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: 0; padding: 0; list-style: none; }
   nav a {

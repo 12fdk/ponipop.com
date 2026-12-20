@@ -57,8 +57,8 @@ const { data, badge, locale } = Astro.props;
     padding: 0.2rem 0.9rem;
     font-weight: 500;
     background: var(--white-warm);
-    border: 2px solid var(--line);
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 2px 0 var(--shadow); /* sticker without the outline: reads as a label, not a button */
   }
   .cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
   .cta a { font-weight: 600; padding-block: 0.75rem; }
