@@ -1,6 +1,7 @@
 ---
 import { localeUrl, type Locale } from "../lib/i18n";
 import { APP_LIVE } from "../lib/app";
+import Hills from "./Hills.astro";
 interface Props {
   locale: Locale;
   nav: { play: string; parents: string; support: string };
@@ -9,6 +10,8 @@ interface Props {
 }
 const { locale, nav, soon } = Astro.props;
 const here = Astro.url.pathname;
+/** The home hero paints its own hills under the sky; every other page gets them under the header. */
+const home = here === localeUrl(locale, "/");
 const links = [
   { href: localeUrl(locale, "/") + "#play", label: nav.play },
   { href: localeUrl(locale, "/parents/"), label: nav.parents },
@@ -26,10 +29,12 @@ const links = [
     </nav>
     {!APP_LIVE && <p class="soon">{soon}</p>}
   </div>
+  {!home && <Hills fill="var(--meadow-green)" front="var(--cream)" class="edge" />}
 </header>
 
 <style>
   .site-header { background: var(--sky-blue); }
+  .site-header :global(.edge) { margin-bottom: -1px; height: clamp(32px, 4vw, 56px); }
   .soon {
     margin: 0;
     padding: 0.3rem 1rem;

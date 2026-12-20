@@ -2,6 +2,7 @@
 /** A picture and a short text side by side: "The horse is alive" and "Your own stories" (docs/content.md §3.3–3.4). */
 import type { CollectionEntry } from "astro:content";
 import MediaSlot from "../MediaSlot.astro";
+import Hills from "../Hills.astro";
 interface Props {
   id: string;
   data: CollectionEntry<"copy">["data"]["home"]["alive"];
@@ -22,15 +23,23 @@ const { id, data, flip = false, night = false } = Astro.props;
       <p>{data.body}</p>
     </div>
   </div>
+  {night && <Hills fill="var(--night)" class="edge-top" />}
+  {night && <Hills fill="var(--cream)" class="edge-bottom" />}
 </section>
 
 <style>
   .feature { padding-top: var(--space-6); }
   .night {
+    --night: color-mix(in srgb, var(--lavender) 35%, var(--cream));
+    position: relative;
     margin-top: var(--space-6);
-    padding-block: var(--space-5);
-    background: color-mix(in srgb, var(--lavender) 35%, var(--cream));
+    padding-block: var(--space-5) var(--space-6);
+    background: var(--night);
   }
+  /* Dusk hills rise out of the band at the top; the cream meadow rises into it at the bottom. */
+  .night :global(.edge-top) { position: absolute; inset: auto 0 calc(100% - 1px); }
+  .night :global(.edge-bottom) { position: absolute; inset: auto 0 -1px; }
+  .night .grid { position: relative; z-index: 1; }
   .feature :global(.shot) { transform: rotate(-0.8deg); }
   .flip :global(.shot) { transform: rotate(0.8deg); }
   .grid { display: grid; gap: var(--space-4); align-items: center; }
