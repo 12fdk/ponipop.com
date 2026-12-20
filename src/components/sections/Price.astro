@@ -1,9 +1,11 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import AppStoreBadge from "../AppStoreBadge.astro";
 interface Props {
   data: CollectionEntry<"copy">["data"]["home"]["price"];
+  badge: string;
 }
-const { data } = Astro.props;
+const { data, badge } = Astro.props;
 const tones = ["var(--meadow-green)", "var(--hay-gold)", "var(--lavender)"];
 ---
 
@@ -20,6 +22,7 @@ const tones = ["var(--meadow-green)", "var(--hay-gold)", "var(--lavender)"];
       ))
     }
   </ul>
+  <div class="cta"><AppStoreBadge label={badge} /></div>
 </section>
 
 <style>
@@ -34,4 +37,5 @@ const tones = ["var(--meadow-green)", "var(--hay-gold)", "var(--lavender)"];
   }
   li { padding: var(--space-3); border-top: 14px solid var(--tone); }
   li p { margin: 0; }
+  .cta { margin-top: var(--space-4); }
 </style>

@@ -1,0 +1,39 @@
+---
+/** A picture and a short text side by side: "The horse is alive" and "Your own stories" (docs/content.md §3.3–3.4). */
+import type { CollectionEntry } from "astro:content";
+import MediaSlot from "../MediaSlot.astro";
+interface Props {
+  id: string;
+  data: CollectionEntry<"copy">["data"]["home"]["alive"];
+  /** Picture on the right instead of the left. */
+  flip?: boolean;
+  /** Evening tint for the night scene (DESIGN.md §6: night is a palette swap, never dark-scary). */
+  night?: boolean;
+}
+const { id, data, flip = false, night = false } = Astro.props;
+---
+
+<section class:list={["feature", { night }]} aria-labelledby={`${id}-title`}>
+  <div class:list={["wrap", "grid", { flip }]}>
+    <MediaSlot slot={data.media} ratio="4/3" sizes="(min-width: 900px) 50vw, 100vw" class="sticker" />
+    <div>
+      <h2 id={`${id}-title`}>{data.title}</h2>
+      <p class="lead">{data.lead}</p>
+      <p>{data.body}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .feature { padding-top: var(--space-6); }
+  .night {
+    margin-top: var(--space-6);
+    padding-block: var(--space-5);
+    background: color-mix(in srgb, var(--lavender) 35%, var(--cream));
+  }
+  .grid { display: grid; gap: var(--space-4); align-items: center; }
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .flip > :first-child { order: 2; }
+  }
+</style>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { appJsonLd } from "./seo";
+import { appJsonLd, faqJsonLd } from "./seo";
 import { APP_LIVE } from "./app";
 
 const base = { url: "https://example.test/", description: "d", inLanguage: "en" };
@@ -17,5 +17,13 @@ describe("appJsonLd", () => {
   });
   it("links the App Store once live", () => {
     expect(appJsonLd({ ...base, live: true }).downloadUrl).toBe("https://apps.apple.com/app/id6849658986");
+  });
+});
+
+describe("faqJsonLd", () => {
+  it("turns each item into a question with an answer", () => {
+    const ld = faqJsonLd([{ q: "Ads?", a: "None." }]);
+    expect(ld["@type"]).toBe("FAQPage");
+    expect(ld.mainEntity).toEqual([{ "@type": "Question", name: "Ads?", acceptedAnswer: { "@type": "Answer", text: "None." } }]);
   });
 });

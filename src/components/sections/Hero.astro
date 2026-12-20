@@ -2,12 +2,14 @@
 import type { CollectionEntry } from "astro:content";
 import MediaSlot from "../MediaSlot.astro";
 import AppStoreBadge from "../AppStoreBadge.astro";
+import { localeUrl, type Locale } from "../../lib/i18n";
 type Copy = CollectionEntry<"copy">["data"];
 interface Props {
   data: Copy["home"]["hero"];
   badge: string;
+  locale: Locale;
 }
-const { data, badge } = Astro.props;
+const { data, badge, locale } = Astro.props;
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -15,7 +17,11 @@ const { data, badge } = Astro.props;
     <div class="text">
       <h1 id="hero-title">{data.title}</h1>
       <p class="lead">{data.lead}</p>
-      <AppStoreBadge label={badge} />
+      <ul class="tags">{data.tags.map((t) => <li>{t}</li>)}</ul>
+      <div class="cta">
+        <AppStoreBadge label={badge} />
+        <a href={localeUrl(locale, "/parents/")}>{data.parentsLink}</a>
+      </div>
     </div>
     <MediaSlot slot={data.media} ratio="4/3" eager sizes="(min-width: 900px) 55vw, 100vw" class="art sticker" />
   </div>
@@ -42,7 +48,16 @@ const { data, badge } = Astro.props;
   @media (min-width: 900px) {
     .grid { grid-template-columns: 5fr 6fr; }
   }
-  .text .lead { margin-bottom: var(--space-3); }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0 0 var(--space-3); padding: 0; list-style: none; }
+  .tags li {
+    padding: 0.2rem 0.9rem;
+    font-weight: 500;
+    background: var(--white-warm);
+    border: 2px solid var(--line);
+    border-radius: 999px;
+  }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+  .cta a { font-weight: 600; padding-block: 0.75rem; }
   .hero :global(.art) { transform: rotate(1.2deg); }
   .hills {
     position: absolute;

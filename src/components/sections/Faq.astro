@@ -1,12 +1,12 @@
 ---
 import type { CollectionEntry } from "astro:content";
 interface Props {
-  data: CollectionEntry<"copy">["data"]["home"]["faq"];
+  data: CollectionEntry<"copy">["data"]["faq"];
 }
 const { data } = Astro.props;
 ---
 
-<section class="wrap faq" aria-labelledby="faq-title">
+<section class="faq" aria-labelledby="faq-title">
   <h2 id="faq-title">{data.title}</h2>
   {
     data.items.map((item) => (

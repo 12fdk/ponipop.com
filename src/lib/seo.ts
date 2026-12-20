@@ -18,3 +18,12 @@ export function appJsonLd(opts: { url: string; description: string; inLanguage: 
     ...(live ? { downloadUrl: appStoreUrl(), installUrl: appStoreUrl() } : {}),
   };
 }
+
+/** FAQPage JSON-LD from the copy's FAQ items. */
+export function faqJsonLd(items: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
+  };
+}

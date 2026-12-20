@@ -3,8 +3,9 @@ import type { CollectionEntry } from "astro:content";
 import MediaSlot from "../MediaSlot.astro";
 interface Props {
   data: CollectionEntry<"copy">["data"]["home"]["world"];
+  soon: string;
 }
-const { data } = Astro.props;
+const { data, soon } = Astro.props;
 ---
 
 <section class="world" aria-labelledby="world-title">
@@ -18,7 +19,10 @@ const { data } = Astro.props;
       data.places.map((place, i) => (
         <li>
           <MediaSlot slot={place.media ?? `world-${i + 1}`} ratio="16/10" sizes="(min-width: 900px) 40vw, 85vw" class="sticker" />
-          <h3>{place.title}</h3>
+          <h3>
+            {place.title}
+            {place.soon && <span class="soon">{soon}</span>}
+          </h3>
           <p>{place.text}</p>
         </li>
       ))
@@ -45,5 +49,14 @@ const { data } = Astro.props;
     scroll-padding-inline: max(var(--space-3), (100% - 1160px) / 2);
   }
   .strip li { scroll-snap-align: start; }
-  h3 { margin-top: var(--space-2); }
+  h3 { margin-top: var(--space-2); display: flex; align-items: center; gap: var(--space-1); }
+  .soon {
+    font-size: var(--step--1);
+    font-weight: 500;
+    padding: 0.1rem 0.7rem;
+    background: var(--hay-gold);
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    transform: rotate(-3deg);
+  }
 </style>

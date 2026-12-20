@@ -41,7 +41,7 @@ src/
   layouts/Base.astro       <head> (meta, OG, canonical, JSON-LD), header, main, footer
   components/              HomePage, ContentPage, SiteHeader, SiteFooter, MediaSlot,
                            StickerButton, AppStoreBadge
-  components/sections/     Hero, Play, World, Parents, Price, Faq, Closer
+  components/sections/     Hero, Play, Feature, World, Parents, Price, Faq
   lib/                     url.ts, i18n.ts, copy.ts, app.ts, seo.ts (+ *.test.ts)
   pages/                   index, parents/, privacy/, support/, 404, robots.txt.ts
 scripts/check-links.mjs    link check of dist/
@@ -62,17 +62,21 @@ Logic lives in `src/lib/` as plain TypeScript, so it is tested without a browser
 | `404.html` | `pages/404.astro` | Not in the sitemap, `noindex` |
 | `/robots.txt`, `/sitemap-index.xml` | generated | |
 
-Home page sections, in order (each one is a component in `components/sections/`):
+Home page sections, in the order of `docs/content.md` §3 (each a component in
+`components/sections/`):
 
-| Section | Job |
-|---|---|
-| `Hero` | What Ponipop is in one look: headline, lead, App Store badge, the big picture |
-| `Play` | What the child does (care, dress, pick up, ride). Items stand on a wooden shelf |
-| `World` | The places, as a strip you pan through, like the wide scenes in the app |
-| `Parents` | The promises: no ads, no data, no text needed, no pressure, parental gate, offline |
-| `Price` | Free base, play coins (never sold), packs for parents |
-| `Faq` | Parent questions (`<details>`), also as FAQPage JSON-LD |
-| `Closer` | One more picture and the App Store badge |
+| Section | Component | Job |
+|---|---|---|
+| Hero | `Hero` | What Ponipop is in one look: headline, three tags, App Store badge, link to /parents, the big picture |
+| What your child does | `Play` | Four play tiles (feed, groom, dress, ride) standing on a wooden shelf |
+| The horse is alive | `Feature` | Picture + text |
+| Your own stories | `Feature` (`flip night`) | Picture + text on a Lavender evening band |
+| A growing horse world | `World` | Places as a strip you pan through, like the wide scenes in the app; planned places carry a "Coming" sticker (`soon: true`) |
+| Made for parents to trust | `Parents` | The promises, calm Ink Plum on Cream, link to /parents |
+| Price, plainly | `Price` | Free, play coins, packs for parents; App Store badge |
+
+The FAQ (`Faq`, `docs/content.md` §7) is on `/support/` with FAQPage JSON-LD
+(`<ContentPage faq />`).
 
 ## 4. Design
 
@@ -117,8 +121,8 @@ All links go through `localeUrl(locale, path)`, so the base path and prefix are 
 Copy lives apart from layout, in Astro content collections (`src/content.config.ts`):
 
 - **`copy`**: one YAML file per locale with the nav, footer, App Store badge label, every
-  home page section (title, lead, items with an optional `media` slot name), the FAQ and
-  the 404 text. The schema checks title and description lengths (titles 10–60,
+  home page section (title, lead, items with an optional `media` slot name and `soon`
+  flag), the FAQ and the 404 text. The schema checks title and description lengths (titles 10–60,
   descriptions 50–160 characters).
 - **`pages`**: one Markdown file per text page and locale, front matter `title`,
   `description`, `heading`.
@@ -141,8 +145,8 @@ approved art; screenshots show the real game.
   |---|---|---|---|
   | `hero` | 4:3 | ~640 px wide | 1600 × 1200 |
   | `play-care`, `play-dress`, `play-pickup`, `play-ride` | 1:1 | ~260 px | 800 × 800 |
-  | `world-stable`, `world-paddock`, `world-meadow` | 16:10 | 460 px | 1200 × 750 |
-  | `closer` | 3:2 | ~560 px | 1500 × 1000 |
+  | `alive`, `stories` | 4:3 | ~560 px | 1200 × 900 |
+  | `world-stable`, `world-paddock`, `world-tackshop` | 16:10 | 460 px | 1200 × 750 |
   | share image `og-home` (`public/media/og-home.png`) | 1200 × 630 | | 1200 × 630 |
   | App Store badge | Apple's official SVG, `public/badges/` | | |
 
@@ -167,8 +171,8 @@ Targets: **Lighthouse ≥ 95** in every category (mobile), **WCAG 2.2 AA**.
 ## 9. SEO
 
 - Every page: `<title>`, description, canonical, Open Graph, Twitter card (`Base.astro`).
-- JSON-LD: `MobileApplication` on the home page (`src/lib/seo.ts`: iPadOS, game, free
-  offer, publisher 12f ApS) and `FAQPage` from the FAQ.
+- JSON-LD (`src/lib/seo.ts`): `MobileApplication` on the home page (iPadOS, game, free
+  offer, publisher 12f ApS) and `FAQPage` on `/support/`.
 - **App Store:** app ID `6849658986` (`src/lib/app.ts`). `APP_LIVE = false`: the badge is a
   placeholder with no link, and JSON-LD has no `downloadUrl`. When the app is live:
   set `APP_LIVE = true`, add Apple's official badge SVG to `public/badges/`, render it in

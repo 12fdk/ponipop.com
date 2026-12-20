@@ -1,4 +1,4 @@
-# PLACEHOLDER COPY. The final words come from docs/content.md (issue #2) and replace these.
+# PLACEHOLDER COPY. The sections follow docs/content.md §3 (issue #2); its final words replace these.
 # Facts here follow the app repo (12fdk/ponipop): docs/business.md, docs/kids-and-privacy.md.
 nav:
   play: How it plays
@@ -12,13 +12,16 @@ footer:
   company: Ponipop is made by 12f ApS, Denmark.
 badge:
   soon: Coming soon to the App Store
+soon: Coming
 home:
   meta:
     title: Ponipop – a horse stable to play in, on iPad
     description: Ponipop is a calm, open play world about horses for children aged 6 to 10 on iPad. No ads, no data collected, no text needed to play.
   hero:
     title: A whole horse stable, ready to play in
-    lead: Your child picks up anything, puts it anywhere, cares for the horses and makes up her own stories. No levels, no score, no rush.
+    lead: Placeholder. A cosy horse play world for iPad, for children aged 6 to 10.
+    tags: [No ads, No reading needed, Plays offline]
+    parentsLink: What parents should know
     media: hero
   play:
     title: Everything she touches does something
@@ -36,19 +39,31 @@ home:
       - title: Ride out
         text: Put a girl on a saddled horse and ride where you like.
         media: play-ride
+  alive:
+    title: A horse that is happy to see you
+    lead: Placeholder. The horse is the heart of the game.
+    body: Placeholder. The horse breathes, blinks, looks around and enjoys food and brushing.
+    media: alive
+  stories:
+    title: Her own stories
+    lead: Placeholder. The game gives the stage, not the plot.
+    body: Placeholder. She sets up the stable her way, and next time everything is where she left it.
+    media: stories
   world:
-    title: A world to explore
-    lead: Placeholder. Wide places to walk through, each full of things to find.
+    title: The stable is just the start
+    lead: Placeholder. More places are on the way.
     places:
       - title: The stable
-        text: Stalls, hay, a loft and a horse who is happy to see you.
+        text: Stalls, hay, a loft and a horse.
         media: world-stable
       - title: The paddock
-        text: Fresh grass, fences and room to run.
+        text: Placeholder.
         media: world-paddock
-      - title: The meadow
-        text: A pond, flowers and a quiet place for a picnic.
-        media: world-meadow
+        soon: true
+      - title: The tack shop
+        text: Placeholder.
+        media: world-tackshop
+        soon: true
   parents:
     title: Made calm, made safe
     lead: Placeholder. The things a parent should know, in plain words.
@@ -71,24 +86,20 @@ home:
     lead: Placeholder. Prices follow the app's business model.
     tiers:
       - title: Free
-        text: The stable, the paddock and the meadow, one horse, one girl and every care item.
+        text: A stable, a horse, a girl and everything needed to care for the horse.
       - title: Play coins
         text: Children earn pretend coins by playing and spend them in the tack shop. Coins are never sold for real money.
       - title: Packs for parents
         text: New places and item sets, bought once behind the parental gate. Family Sharing is on.
-  faq:
-    title: Questions from parents
-    items:
-      - q: What age is Ponipop for?
-        a: Placeholder. Children aged 6 to 10. No reading is needed.
-      - q: Does Ponipop have ads or collect data?
-        a: Placeholder. No. There are no ads and no data leaves the iPad.
-      - q: Does it run on iPhone?
-        a: Placeholder. Ponipop is made for iPad.
-  closer:
-    title: Come and meet the horses
-    lead: Placeholder. Ponipop is coming to the App Store for iPad.
-    media: closer
+faq:
+  title: Questions from parents
+  items:
+    - q: What age is Ponipop for?
+      a: Placeholder. Children aged 6 to 10. No reading is needed.
+    - q: Does Ponipop have ads or collect data?
+      a: Placeholder. No. There are no ads and no data leaves the iPad.
+    - q: Does it run on iPhone?
+      a: Placeholder. Ponipop is made for iPad.
 notFound:
   meta:
     title: Page not found – Ponipop

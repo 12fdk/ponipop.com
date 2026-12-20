@@ -6,8 +6,7 @@ import Play from "./sections/Play.astro";
 import World from "./sections/World.astro";
 import Parents from "./sections/Parents.astro";
 import Price from "./sections/Price.astro";
-import Faq from "./sections/Faq.astro";
-import Closer from "./sections/Closer.astro";
+import Feature from "./sections/Feature.astro";
 import { getCopy } from "../lib/copy";
 import { localeTag, type Locale } from "../lib/i18n";
 import { appJsonLd } from "../lib/seo";
@@ -19,19 +18,15 @@ const { locale } = Astro.props;
 const copy = await getCopy(locale);
 const home = copy.home;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
-const faqLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: home.faq.items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
-};
 ---
 
-<Base title={home.meta.title} description={home.meta.description} locale={locale} jsonLd={[appJsonLd({ url: pageUrl, description: home.meta.description, inLanguage: localeTag[locale] }), faqLd]}>
-  <Hero data={home.hero} badge={copy.badge.soon} />
+<Base title={home.meta.title} description={home.meta.description} locale={locale} jsonLd={[appJsonLd({ url: pageUrl, description: home.meta.description, inLanguage: localeTag[locale] })]}>
+  <!-- Sections in the order of docs/content.md §3. -->
+  <Hero data={home.hero} badge={copy.badge.soon} locale={locale} />
   <Play data={home.play} />
-  <World data={home.world} />
+  <Feature id="alive" data={home.alive} />
+  <Feature id="stories" data={home.stories} flip night />
+  <World data={home.world} soon={copy.soon} />
   <Parents data={home.parents} locale={locale} />
-  <Price data={home.price} />
-  <Faq data={home.faq} />
-  <Closer data={home.closer} badge={copy.badge.soon} />
+  <Price data={home.price} badge={copy.badge.soon} />
 </Base>
