@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import StickerButton from "../components/StickerButton.astro";
+import MediaSlot from "../components/MediaSlot.astro";
 import { getCopy } from "../lib/copy";
 import { localeUrl } from "../lib/i18n";
 
@@ -9,12 +10,17 @@ const { notFound } = await getCopy("en");
 
 <Base title={notFound.meta.title} description={notFound.meta.description} noindex>
   <section class="wrap lost">
-    <h1>{notFound.title}</h1>
-    <p class="lead">{notFound.text}</p>
-    <StickerButton href={localeUrl("en", "/")}>{notFound.home}</StickerButton>
+    <div>
+      <h1>{notFound.title}</h1>
+      <p class="lead">{notFound.text}</p>
+      <StickerButton href={localeUrl("en", "/")}>{notFound.home}</StickerButton>
+    </div>
+    <MediaSlot slot="play-ride" ratio="1/1" eager class="horse" />
   </section>
 </Base>
 
 <style>
-  .lost { padding-top: var(--space-6); }
+  .lost { padding-block: var(--space-6); display: grid; gap: var(--space-4); align-items: center; }
+  .lost :global(.horse) { max-width: 320px; justify-self: center; }
+  @media (min-width: 760px) { .lost { grid-template-columns: 1.2fr 1fr; } }
 </style>
