@@ -236,7 +236,7 @@ The text below is kept for later.
 
 - **Goal:** remove the fear of hidden costs.
 - **Headline:** "Free to play. Fair to grow."
-- **Sub-line:** "A complete stable for free. Extra places and themes are
+- **Sub-line:** "A complete stable for free. Extra places and item packs are
   one-time buys, for grown-ups only."
 - **Body:** "The free game has a stable, a horse, a girl and everything
   needed to care for the horse. In play, your child earns pretend coins
@@ -244,7 +244,9 @@ The text below is kept for later.
   sold for real money. Extra places and item packs are one-time purchases
   that you choose in the parent area. No subscription. Family Sharing is
   on."
-- **Media:** the play shop basket with coin pictures (no numbers).
+- **Media:** the play shop basket with coin pictures (no numbers). Beside
+  each step a small cut-out from the app: the horse (free), the play coin,
+  a box (item packs). One term for paid content: "item packs" (business §2).
 - **CTA:** App Store badge (or "Coming soon").
 
 ## 4. /parents: for parents
