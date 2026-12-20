@@ -1,6 +1,8 @@
 ---
 import { localeUrl, type Locale } from "../lib/i18n";
 import Hills from "./Hills.astro";
+import { Image } from "astro:assets";
+import logo from "../assets/brand/logo.webp";
 interface Props {
   locale: Locale;
   footer: { privacy: string; support: string; parents: string; company: string; promise: string };
@@ -11,7 +13,7 @@ const { locale, footer } = Astro.props;
 <footer class="site-footer">
   <Hills fill="var(--ink-plum)" class="edge" />
   <div class="wrap">
-    <a class="logo" href={localeUrl(locale, "/")}>Ponipop</a>
+    <a class="logo" href={localeUrl(locale, "/")}><Image src={logo} alt="Ponipop" widths={[140, 280, 420]} sizes="140px" /></a>
     <nav aria-label="Footer">
       <ul>
         <li><a href={localeUrl(locale, "/parents/")}>{footer.parents}</a></li>
@@ -34,13 +36,9 @@ const { locale, footer } = Astro.props;
   }
   /* Evening hills rise out of the footer into the page above. */
   .site-footer :global(.edge) { position: absolute; inset: auto 0 calc(100% - 1px); }
-  .logo {
-    font-size: var(--step-2);
-    font-weight: 700;
-    color: var(--hay-gold); /* 6:1 on Ink Plum */
-    text-decoration: none;
-  }
-  .logo:hover { text-decoration: underline; }
+  /* The painted logo with a White Warm sticker edge, so the brown letters read on Ink Plum. */
+  .logo { display: inline-block; width: 140px; margin-bottom: var(--space-1); }
+  .logo :global(img) { width: 100%; height: auto; filter: drop-shadow(1.5px 0 0 var(--white-warm)) drop-shadow(-1.5px 0 0 var(--white-warm)) drop-shadow(0 1.5px 0 var(--white-warm)) drop-shadow(0 -1.5px 0 var(--white-warm)); }
   ul { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: 0 0 var(--space-2); padding: 0; list-style: none; }
   a { display: inline-block; padding-block: 0.5rem; font-weight: 500; }
   p { margin: 0; opacity: 0.9; }

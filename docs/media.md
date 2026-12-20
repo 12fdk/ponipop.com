@@ -67,12 +67,22 @@ their size, or they look soft.
 
 | File | Shows | Source | Size |
 |---|---|---|---|
-| `og-image.png` | "Ponipop" wordmark over the horse, Ida (left), Mila (right), apples and carrots on Cream `#FFF4E0` | composed with PIL from the cut-outs above; wordmark in SF Pro Rounded Black (the app's UI font), Blush Pink fill, White Warm sticker edge, Ink Plum outline (DESIGN.md palette) | 1200×630, 296 KB |
+| `og-image.png` | The Ponipop logo over the horse, Ida (left), Mila (right), apples and carrots on Cream `#FFF4E0` | composed with PIL from the cut-outs above; the logo (`src/assets/brand/logo.webp`, below) pasted at 185 px high in place of the first placeholder wordmark | 1200×630 |
 
 Use it as `og:image` / `twitter:image`. It is a PNG (not WebP) because some
 social sites do not read WebP. The only text is the name.
-Note: SF Pro Rounded is Apple's font; check its licence before the wordmark is
-used beyond this placeholder.
+
+## Brand (owner-approved, 2026-12-20)
+
+Source: app repo `12fdk/ponipop`, `art/brand/` (issue #74 there). These are the
+final art, not placeholders.
+
+| File | From | Size |
+|---|---|---|
+| `src/assets/brand/logo.webp` | `logo_fredoka_s5_transparent.png` (2528×982), resized to half, WebP q90 with alpha | 1264×491 |
+| `public/favicon.ico` | `app_icon_lav_s3.png` (1024²), 48/32/16 px | |
+| `public/favicon-32.png` | `app_icon_lav_s3.png`, 32 px | 32×32 |
+| `public/apple-touch-icon.png` | `app_icon_lav_s3.png`, 180 px (iOS rounds the corners) | 180×180 |
 
 ## How the files were checked
 

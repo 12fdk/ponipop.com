@@ -2,6 +2,8 @@
 import { localeUrl, type Locale } from "../lib/i18n";
 import { APP_LIVE } from "../lib/app";
 import Hills from "./Hills.astro";
+import { Image } from "astro:assets";
+import logo from "../assets/brand/logo.webp";
 interface Props {
   locale: Locale;
   nav: { play: string; parents: string; support: string };
@@ -21,7 +23,7 @@ const links = [
 
 <header class="site-header">
   <div class="wrap bar">
-    <a class="logo" href={localeUrl(locale, "/")}>Ponipop</a>
+    <a class="logo" href={localeUrl(locale, "/")}><Image src={logo} alt="Ponipop" widths={[180, 360, 540]} sizes="180px" loading="eager" /></a>
     <nav aria-label="Main">
       <ul>
         {links.map((l) => <li><a href={l.href} aria-current={here === l.href ? "page" : undefined}>{l.label}</a></li>)}
@@ -58,20 +60,9 @@ const links = [
     gap: var(--space-1) var(--space-3);
     padding-block: var(--space-2);
   }
-  /* Text wordmark until a real logo exists (#3, #21): sticker edge like the og-image wordmark. */
-  .logo {
-    display: inline-block;
-    font-size: var(--step-3);
-    font-weight: 700;
-    line-height: 1;
-    text-decoration: none;
-    color: var(--ink-plum);
-    letter-spacing: -0.01em;
-    -webkit-text-stroke: 6px var(--white-warm);
-    paint-order: stroke fill;
-    text-shadow: 0 var(--lift) 0 var(--shadow);
-    transform: rotate(-2deg);
-  }
+  /* The painted logo (app repo art/brand/logo_fredoka_s5_transparent.png). */
+  .logo { display: block; width: clamp(130px, 14vw, 180px); }
+  .logo :global(img) { width: 100%; height: auto; }
   ul { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: 0; padding: 0; list-style: none; }
   nav a {
     display: inline-block;
