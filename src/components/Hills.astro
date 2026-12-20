@@ -1,0 +1,21 @@
+---
+/**
+ * Painted hills: the soft edge where one section meets the next (DESIGN.md §6, far background, no outlines).
+ * `fill` colours the hill; `front` adds a low strip in front of it (the hero: meadow hill, cream path).
+ */
+interface Props {
+  fill: string;
+  front?: string;
+  class?: string;
+}
+const { fill, front, class: className } = Astro.props;
+---
+
+<svg class:list={["hills", className]} viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path d="M0 70 C 180 20 330 30 520 62 S 880 110 1080 58 S 1330 18 1440 46 V120 H0Z" style={`fill: ${fill}`} />
+  {front && <path d="M0 96 C 240 70 420 84 640 100 S 1100 82 1440 92 V120 H0Z" style={`fill: ${front}`} />}
+</svg>
+
+<style>
+  .hills { display: block; width: 100%; height: clamp(40px, 6vw, 80px); pointer-events: none; }
+</style>

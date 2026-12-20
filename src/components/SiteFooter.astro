@@ -1,5 +1,6 @@
 ---
 import { localeUrl, type Locale } from "../lib/i18n";
+import Hills from "./Hills.astro";
 interface Props {
   locale: Locale;
   footer: { privacy: string; support: string; parents: string; company: string; promise: string };
@@ -8,6 +9,7 @@ const { locale, footer } = Astro.props;
 ---
 
 <footer class="site-footer">
+  <Hills fill="var(--ink-plum)" class="edge" />
   <div class="wrap">
     <a class="logo" href={localeUrl(locale, "/")}>Ponipop</a>
     <nav aria-label="Footer">
@@ -24,11 +26,14 @@ const { locale, footer } = Astro.props;
 
 <style>
   .site-footer {
+    position: relative;
     margin-top: var(--space-6);
     padding-block: var(--space-4) var(--space-5);
     background: var(--ink-plum); /* White Warm on Leaf Dark is only 3.9:1; on Ink Plum 10:1 */
     color: var(--white-warm);
   }
+  /* Evening hills rise out of the footer into the page above. */
+  .site-footer :global(.edge) { position: absolute; inset: auto 0 calc(100% - 1px); }
   .logo {
     font-size: var(--step-2);
     font-weight: 700;
