@@ -2,6 +2,7 @@
 title: Is Ponipop safe? A guide for parents
 description: No ads, no chat, no account, no data collected. Purchases behind a parental gate. What your child does and what it costs.
 heading: What parents should know
+media: page-parents
 ---
 
 Ponipop is a quiet, safe place to play with horses. Here is exactly what is in it, and what is not.

@@ -2,6 +2,10 @@
 title: Help and FAQ · Ponipop
 description: Answers about age, ads, purchases, coins and offline play, and how to reach us.
 heading: Help and questions
+media: page-support
+contact:
+  label: Email support
+  email: support@12f.dk
 ---
 
 Most answers are below. If not, write to us. A real person answers.

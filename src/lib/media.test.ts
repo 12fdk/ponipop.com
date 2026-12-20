@@ -1,9 +1,11 @@
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { media, ogImage } from "./media";
 
 const copy = parse(readFileSync(new URL("../content/copy/en.yaml", import.meta.url), "utf8"));
+const pagesDir = new URL("../content/pages/en/", import.meta.url);
+const pages = readdirSync(pagesDir).map((f) => parse(readFileSync(new URL(f, pagesDir), "utf8").split(/^---$/m)[1]));
 const source = readFileSync(new URL("./media.ts", import.meta.url), "utf8");
 
 /** Every `media:` value anywhere in the copy. */
@@ -19,6 +21,11 @@ describe("media map", () => {
     const used = slots(copy);
     expect(used.length).toBeGreaterThan(0);
     for (const slot of used) expect(media, `slot "${slot}"`).toHaveProperty(slot);
+  });
+  it("maps every slot the text pages name, as cut-outs", () => {
+    const used = slots(pages);
+    expect(used.length).toBe(pages.length);
+    for (const slot of used) expect(media[slot]?.kind, `slot "${slot}"`).toBe("art");
   });
   it("imports only files that exist", () => {
     const files = [...source.matchAll(/from "(\.\.\/assets\/media\/[^"]+)"/g)].map((m) => m[1]);
