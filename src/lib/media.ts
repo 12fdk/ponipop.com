@@ -11,6 +11,8 @@ import girlRiding from "../assets/media/crop-girl-riding.webp";
 import mila from "../assets/media/art-mila.webp";
 import ida from "../assets/media/art-ida.webp";
 import rosette from "../assets/media/art-rosette.webp";
+import coin from "../assets/media/crop-coin.webp";
+import box from "../assets/media/crop-box.webp";
 import og from "../assets/media/og-image.png";
 
 /**
@@ -38,6 +40,9 @@ export const media: Record<string, Media> = {
   "page-parents": { src: mila, kind: "art", alt: "Mila, a smiling girl with curly hair, a pink hoodie and a horse on her T-shirt." },
   "page-privacy": { src: ida, kind: "art", alt: "Ida, a smiling girl with long plaits, holding her riding helmet." },
   "page-support": { src: rosette, kind: "art", alt: "A yellow rosette with long ribbons." },
+  "price-1": { src: horse, kind: "art", alt: "A chestnut horse with a white blaze and a pale mane." },
+  "price-2": { src: coin, kind: "art", alt: "A gold play coin with a white star." },
+  "price-3": { src: box, kind: "art", alt: "An open cardboard box full of sugar cubes." },
 };
 
 /** The share image (1200×630) of every page: og:image and twitter:image. */

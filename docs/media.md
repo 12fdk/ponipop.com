@@ -34,6 +34,8 @@ the camera pans to that girl. Status bar override: 9:41, full battery.
 | `screen-girl-riding-11in.webp` | Same as `screen-girl-riding`, 11" aspect | as above | 2420×1668, 301 KB |
 | `crop-girl-riding.webp` | Crop: Ida rides the saddled horse, Mila beside (the "Ride" play card) | crop 1240×1000+300+700 of `screen-girl-riding.webp`, scaled to 560 wide, quality 80 | 560×452, 45 KB |
 | `screen-character-bar.webp` | Crop: the two face stickers (character bar), Ida active | crop (200,30)–(600,240) of the 13" stable-day frame | 400×210, 20 KB |
+| `crop-coin.webp` | Crop: the play coin from the shop header, round alpha mask (price step "Pretend coins") | crop (844,473)–(938,567) of `screen-shop.webp` | 94×94, 3 KB |
+| `crop-box.webp` | Crop: the sugar-cube box from the shop, card background made transparent (price step "Packs for grown-ups") | crop (985,1160)–(1235,1405) of `screen-shop.webp`, white flood-filled to alpha, trimmed | 234×234, 5 KB |
 
 The shop sheet scrolls, so its last row is cut at the bottom edge; that is the
 app, not a crop.
