@@ -1,0 +1,73 @@
+---
+import "@fontsource-variable/fredoka";
+import "../styles/global.css";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { defaultLocale, localeTag, type Locale } from "../lib/i18n";
+import { getCopy } from "../lib/copy";
+import { url } from "../lib/url";
+
+interface Props {
+  title: string;
+  description: string;
+  locale?: Locale;
+  noindex?: boolean;
+  /** Share image (1200×630): an imported image's .src, which already carries the base path. */
+  image?: string;
+  /** Extra JSON-LD nodes for this page. */
+  jsonLd?: object[];
+}
+
+const { title, description, locale = defaultLocale, noindex = false, image, jsonLd = [] } = Astro.props;
+const copy = await getCopy(locale);
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = image ? new URL(image, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang={localeTag[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#9ED8F0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
+    <link rel="sitemap" href={url("/sitemap-index.xml")} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ponipop" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={localeTag[locale]} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+    {jsonLd.map((node) => <script type="application/ld+json" set:html={JSON.stringify(node)} />)}
+    <!-- No analytics, no cookies, no third-party hosts (docs/architecture.md §10). -->
+  </head>
+  <body>
+    <a class="skip" href="#main">{copy.nav.skip}</a>
+    <SiteHeader locale={locale} nav={copy.nav} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter locale={locale} footer={copy.footer} />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: var(--space-2);
+    top: -100px;
+    z-index: 10;
+    padding: 0.5rem 1rem;
+    background: var(--white-warm);
+    border: var(--outline) solid var(--line);
+    border-radius: 12px;
+  }
+  .skip:focus { top: var(--space-2); }
+  main:focus { outline: none; }
+</style>

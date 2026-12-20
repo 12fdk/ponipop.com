@@ -1,0 +1,67 @@
+---
+/**
+ * A place for one image. When src/lib/media.ts maps the slot to an image, it shows, optimised
+ * by astro:assets; until then a labelled placeholder box keeps the layout.
+ * Slot names and sizes: docs/architecture.md §7.
+ */
+import { Image } from "astro:assets";
+import { media } from "../lib/media";
+
+interface Props {
+  slot: string;
+  /** Width / height, e.g. "4/3". The box keeps this shape with or without an image. */
+  ratio?: string;
+  /** What the picture shows. Empty for decoration. */
+  alt?: string;
+  /** Rendered widths for srcset. */
+  widths?: number[];
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+}
+
+const { slot, ratio = "4/3", alt = "", widths = [400, 800, 1200], sizes = "(min-width: 900px) 50vw, 100vw", eager = false, class: cls } = Astro.props;
+const image = media[slot];
+---
+
+<figure class:list={["media", cls]} style={`aspect-ratio: ${ratio}`} data-slot={slot}>
+  {
+    image ? (
+      <Image src={image} alt={alt} widths={widths} sizes={sizes} format="webp" loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} />
+    ) : (
+      <div class="placeholder" role="img" aria-label={alt || undefined} aria-hidden={alt ? undefined : "true"}>
+        <span>{slot}</span>
+        <span class="ratio">{ratio}</span>
+      </div>
+    )
+  }
+</figure>
+
+<style>
+  .media {
+    margin: 0;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+  .media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .placeholder {
+    height: 100%;
+    display: grid;
+    place-content: center;
+    gap: 0.2rem;
+    text-align: center;
+    color: var(--line);
+    font-size: var(--step--1);
+    background:
+      repeating-linear-gradient(-45deg, transparent 0 14px, rgb(255 253 248 / 0.55) 14px 28px),
+      color-mix(in srgb, var(--wood-light) 35%, var(--cream));
+    border: var(--outline) dashed var(--line);
+    border-radius: inherit;
+  }
+  .ratio { opacity: 0.7; }
+</style>

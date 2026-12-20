@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import StickerButton from "../components/StickerButton.astro";
+import { getCopy } from "../lib/copy";
+import { localeUrl } from "../lib/i18n";
+
+const { notFound } = await getCopy("en");
+---
+
+<Base title={notFound.meta.title} description={notFound.meta.description} noindex>
+  <section class="wrap lost">
+    <h1>{notFound.title}</h1>
+    <p class="lead">{notFound.text}</p>
+    <StickerButton href={localeUrl("en", "/")}>{notFound.home}</StickerButton>
+  </section>
+</Base>
+
+<style>
+  .lost { padding-top: var(--space-6); }
+</style>

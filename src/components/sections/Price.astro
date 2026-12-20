@@ -1,0 +1,41 @@
+---
+import type { CollectionEntry } from "astro:content";
+import AppStoreBadge from "../AppStoreBadge.astro";
+interface Props {
+  data: CollectionEntry<"copy">["data"]["home"]["price"];
+  badge: string;
+}
+const { data, badge } = Astro.props;
+const tones = ["var(--meadow-green)", "var(--hay-gold)", "var(--lavender)"];
+---
+
+<section class="wrap price" aria-labelledby="price-title">
+  <h2 id="price-title">{data.title}</h2>
+  <p class="lead">{data.lead}</p>
+  <ul>
+    {
+      data.tiers.map((t, i) => (
+        <li class="sticker" style={`--tone: ${tones[i % tones.length]}`}>
+          <h3>{t.title}</h3>
+          <p>{t.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="cta"><AppStoreBadge label={badge} /></div>
+</section>
+
+<style>
+  .price { margin-top: var(--space-6); }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: var(--space-3);
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li { padding: var(--space-3); border-top: 14px solid var(--tone); }
+  li p { margin: 0; }
+  .cta { margin-top: var(--space-4); }
+</style>

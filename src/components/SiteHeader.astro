@@ -1,0 +1,53 @@
+---
+import { localeUrl, type Locale } from "../lib/i18n";
+interface Props {
+  locale: Locale;
+  nav: { play: string; parents: string; support: string };
+}
+const { locale, nav } = Astro.props;
+const here = Astro.url.pathname;
+const links = [
+  { href: localeUrl(locale, "/") + "#play", label: nav.play },
+  { href: localeUrl(locale, "/parents/"), label: nav.parents },
+  { href: localeUrl(locale, "/support/"), label: nav.support },
+];
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href={localeUrl(locale, "/")}>Ponipop</a>
+    <nav aria-label="Main">
+      <ul>
+        {links.map((l) => <li><a href={l.href} aria-current={here === l.href ? "page" : undefined}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { background: var(--sky-blue); }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-3);
+    padding-block: var(--space-2);
+  }
+  /* Wordmark placeholder until the logo of issue #3 exists. */
+  .logo {
+    font-size: var(--step-2);
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--ink-plum);
+    letter-spacing: -0.01em;
+  }
+  ul { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: 0; padding: 0; list-style: none; }
+  nav a {
+    display: inline-block;
+    padding-block: 0.6rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  nav a:hover, nav a[aria-current="page"] { text-decoration: underline; }
+</style>

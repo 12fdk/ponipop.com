@@ -1,0 +1,33 @@
+---
+import { localeUrl, type Locale } from "../lib/i18n";
+interface Props {
+  locale: Locale;
+  footer: { privacy: string; support: string; parents: string; company: string };
+}
+const { locale, footer } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href={localeUrl(locale, "/parents/")}>{footer.parents}</a></li>
+        <li><a href={localeUrl(locale, "/privacy/")}>{footer.privacy}</a></li>
+        <li><a href={localeUrl(locale, "/support/")}>{footer.support}</a></li>
+      </ul>
+    </nav>
+    <p>{footer.company}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-6);
+    padding-block: var(--space-4) var(--space-5);
+    background: var(--ink-plum); /* White Warm on Leaf Dark is only 3.9:1; on Ink Plum 10:1 */
+    color: var(--white-warm);
+  }
+  ul { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: 0 0 var(--space-2); padding: 0; list-style: none; }
+  a { display: inline-block; padding-block: 0.5rem; font-weight: 500; }
+  p { margin: 0; opacity: 0.9; }
+</style>
