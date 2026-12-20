@@ -6,7 +6,7 @@ import shop from "../assets/media/screen-shop.webp";
 import apples from "../assets/media/art-apples.webp";
 import brush from "../assets/media/art-brush.webp";
 import saddle from "../assets/media/art-saddle.webp";
-import horse from "../assets/media/art-horse.webp";
+import girlRiding from "../assets/media/crop-girl-riding.webp";
 import og from "../assets/media/og-image.png";
 
 /**
@@ -29,7 +29,7 @@ export const media: Record<string, Media> = {
   "play-feed": { src: apples, kind: "art", alt: "A basket of red and green apples." },
   "play-groom": { src: brush, kind: "art", alt: "A pink grooming brush." },
   "play-dress": { src: saddle, kind: "art", alt: "A brown saddle." },
-  "play-ride": { src: horse, kind: "art", alt: "A chestnut horse with a white blaze and a pale mane." },
+  "play-ride": { src: girlRiding, kind: "art", alt: "A girl rides a saddled chestnut horse in the stable; her friend stands beside it." },
 };
 
 /** The share image (1200×630) of every page: og:image and twitter:image. */

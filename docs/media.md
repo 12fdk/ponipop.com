@@ -32,6 +32,7 @@ the camera pans to that girl. Status bar override: 9:41, full battery.
 | `screen-night.webp` | The stable at night, stall door closed | `night,closed,in` | 2752×2064, 224 KB |
 | `screen-stable-day-11in.webp` | Same as `screen-stable-day`, 11" aspect | `day,open,in` | 2420×1668, 314 KB |
 | `screen-girl-riding-11in.webp` | Same as `screen-girl-riding`, 11" aspect | as above | 2420×1668, 301 KB |
+| `crop-girl-riding.webp` | Crop: Ida rides the saddled horse, Mila beside (the "Ride" play card) | crop 1240×1000+300+700 of `screen-girl-riding.webp`, scaled to 560 wide, quality 80 | 560×452, 45 KB |
 | `screen-character-bar.webp` | Crop: the two face stickers (character bar), Ida active | crop (200,30)–(600,240) of the 13" stable-day frame | 400×210, 20 KB |
 
 The shop sheet scrolls, so its last row is cut at the bottom edge; that is the
