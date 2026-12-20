@@ -7,17 +7,29 @@ interface Props {
   locale: Locale;
 }
 const { data, locale } = Astro.props;
+
+// One icon per promise, in the copy's order (en.yaml home.parents.promises):
+// no ads, no chat, no data, no pressure, parental gate, offline.
+const slash = '<path d="M4 4l16 16" />';
+const icons = [
+  `<path d="M4 10v4h3l7 4V6L7 10z" /><path d="M17 9.5a3.5 3.5 0 0 1 0 5" />${slash}`,
+  `<path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-8l-4 3.5V16H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5z" />${slash}`,
+  `<circle cx="12" cy="8" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" />${slash}`,
+  '<circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" />',
+  '<rect x="5" y="10.5" width="14" height="9.5" rx="2.5" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /><path d="M12 14.5v2" />',
+  '<path d="M21 4l-7.5 7.5M21 4l-6 16-3-7.5L4.5 9.5z" />',
+];
 ---
 
-<!-- The grown-ups' corner: calm Ink Plum on Cream, like the app's parental gate (DESIGN.md §10). -->
+<!-- The grown-ups' corner: a calm wooden notice board on the stable wall, notes pinned on (DESIGN.md §10). -->
 <section id="parents" class="wrap parents" aria-labelledby="parents-title">
   <h2 id="parents-title">{data.title}</h2>
   <p class="lead">{data.lead}</p>
   <ul>
     {
-      data.promises.map((p) => (
+      data.promises.map((p, i) => (
         <li>
-          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#7CC57A" /><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#4A3B5C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" set:html={icons[i % icons.length]} />
           <div>
             <h3>{p.title}</h3>
             <p>{p.text}</p>
@@ -33,20 +45,63 @@ const { data, locale } = Astro.props;
   .parents {
     margin-top: var(--space-6);
     padding: var(--space-4) var(--space-3);
-    border: var(--outline) solid var(--ink-plum);
-    border-radius: 20px;
-    background: var(--white-warm);
+    border: var(--outline) solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 var(--lift) 0 var(--line);
+    /* Faint plank seams, so the board reads as wood without competing with the notes. */
+    background:
+      repeating-linear-gradient(180deg, transparent 0 5.5rem, rgb(160 104 63 / 0.35) 5.5rem 5.65rem),
+      var(--wood-light);
   }
   ul {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-    gap: var(--space-3) var(--space-4);
+    gap: var(--space-4) var(--space-3);
     margin: var(--space-4) 0;
     padding: 0;
     list-style: none;
   }
-  li { display: flex; gap: var(--space-2); align-items: start; }
-  svg { flex: none; margin-top: 0.15rem; }
+  li {
+    position: relative;
+    display: flex;
+    gap: var(--space-2);
+    align-items: start;
+    padding: var(--space-3) var(--space-2) var(--space-2);
+    background: var(--cream);
+    border: 2px solid var(--line);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 3px 0 rgb(110 74 58 / 0.45);
+    rotate: -0.6deg;
+  }
+  li:nth-child(even) { rotate: 0.7deg; }
+  /* The pin holding each note on the board. */
+  li::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    margin-left: -8px;
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    background: var(--barn-red);
+  }
+  li:nth-child(3n + 2)::before { background: var(--sky-blue); }
+  li:nth-child(3n)::before { background: var(--hay-gold); }
+  svg {
+    flex: none;
+    padding: 6px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--meadow-green);
+    fill: none;
+    stroke: var(--ink-plum);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
   h3 { font-size: var(--step-0); margin-bottom: 0.2rem; }
   li p { margin: 0; }
 </style>
