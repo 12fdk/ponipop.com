@@ -56,8 +56,10 @@ const artWidths = m && m.kind === "art" ? [...new Set([Math.min(m.src.width, 260
   .screen :global(img) {
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
+    /* The 2752×2064 screenshots have a ~32 px sky band above the wonky scene edge: crop 36 px off the top. */
+    aspect-ratio: 2752 / 2028;
     object-fit: cover;
+    object-position: bottom;
     border-radius: 18px 16px 20px 14px / 16px 20px 14px 18px;
   }
   .art { display: grid; place-items: end center; }
