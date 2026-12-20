@@ -1,0 +1,81 @@
+# Media for the landing page
+
+All media lives in `src/assets/media/`. Import the files with `astro:assets`
+(`<Image>` / `<Picture>`), so Astro makes the sizes and AVIF/WebP. The files
+here are the source-size masters.
+
+> **Placeholder art.** Every picture comes from the Ponipop test app, whose art
+> is placeholder art (cut-outs from work-in-progress images, see
+> `app/Ponipop/Resources/Placeholders/README.md` in `12fdk/ponipop`). Replace
+> all files here when the owner approves the final art.
+
+Source for all files: app repo `12fdk/ponipop` at commit `f2b3e9e` (main,
+2026-12-20), Debug build, iOS 27.0 simulator.
+
+## Screenshots (landscape, WebP, quality 70)
+
+Taken on an iPad Pro 13" (M5) simulator (2752×2064) unless the name ends in
+`-11in` (iPad Pro 11" (M5), 2420×1668). Each scene was staged with the DEBUG
+launch argument `-shot <time>,<door>,<horse>` (`docs/test-app.md` in the app
+repo) plus a prepared save file (`world.json`: girl positions, worn tack, held
+item, rider). Where the note says "tap", one face sticker was tapped (idb) so
+the camera pans to that girl. Status bar override: 9:41, full battery.
+
+| File | Shows | `-shot` + staging | Size |
+|---|---|---|---|
+| `screen-stable-day.webp` | The stable by day: horse in its stall (door open), Ida and Mila, hay bale, carrots, ball, item bar | `day,open,in` | 2752×2064, 379 KB |
+| `screen-horse-tack.webp` | The horse out of the stall with the brown saddle and pink bridle, both girls beside it | `day,open,out`; tack worn; tap Mila | 2752×2064, 369 KB |
+| `screen-girl-riding.webp` | Ida rides the saddled horse, Mila stands beside | `day,open,out`; Ida is the rider; tap Mila | 2752×2064, 370 KB |
+| `screen-girl-brush.webp` | Ida holds the pink brush next to the horse | `day,open,out`; brush held by Ida; tap Ida | 2752×2064, 375 KB |
+| `screen-shop.webp` | The shop sheet open over the stable (items with coin prices) | `day,open,in`; tap the coin sticker | 2752×2064, 260 KB |
+| `screen-evening.webp` | The stable with the evening tint | `evening,open,in` | 2752×2064, 327 KB |
+| `screen-night.webp` | The stable at night, stall door closed | `night,closed,in` | 2752×2064, 224 KB |
+| `screen-stable-day-11in.webp` | Same as `screen-stable-day`, 11" aspect | `day,open,in` | 2420×1668, 314 KB |
+| `screen-girl-riding-11in.webp` | Same as `screen-girl-riding`, 11" aspect | as above | 2420×1668, 301 KB |
+| `screen-character-bar.webp` | Crop: the two face stickers (character bar), Ida active | crop (200,30)–(600,240) of the 13" stable-day frame | 400×210, 20 KB |
+
+The shop sheet scrolls, so its last row is cut at the bottom edge; that is the
+app, not a crop.
+
+## Cut-out art (WebP with alpha, quality 90)
+
+Trimmed copies of the app's placeholder PNGs
+(`app/Ponipop/Resources/Placeholders/`), which passed the app's white-edge
+gate (`tools/check_alpha.py`).
+
+| File | Shows | Source PNG | Size |
+|---|---|---|---|
+| `art-horse.webp` | Chestnut horse, side view | `horse_chestnut.png` | 948×960, 104 KB |
+| `art-ida.webp` | Ida, standing | `person_ida.png` | 310×576, 46 KB |
+| `art-mila.webp` | Mila, standing | `person_mila.png` | 303×512, 44 KB |
+| `art-saddle.webp` | Brown saddle | `prop_saddle_brown.png` | 256×280, 21 KB |
+| `art-bridle.webp` | Pink bridle | `prop_bridle_pink.png` | 90×208, 13 KB |
+| `art-brush.webp` | Pink brush | `prop_brush_pink.png` | 92×139, 7 KB |
+| `art-apples.webp` | Basket of apples (the single apple has no picture in the app) | `prop_apple_basket.png` | 161×165, 12 KB |
+| `art-carrots.webp` | Bunch of carrots | `prop_carrot_bunch.png` | 73×128, 7 KB |
+| `art-rosette.webp` | Gold rosette | `prop_rosette_gold.png` | 131×208, 11 KB |
+| `art-face-ida.webp` | Ida's face sticker | `face_ida.png` | 247×256, 19 KB |
+| `art-face-mila.webp` | Mila's face sticker | `face_mila.png` | 256×256, 18 KB |
+
+The props are small (the app draws them small). Do not show them larger than
+their size, or they look soft.
+
+## Open Graph image
+
+| File | Shows | Source | Size |
+|---|---|---|---|
+| `og-image.png` | "Ponipop" wordmark over the horse, Ida (left), Mila (right), apples and carrots on Cream `#FFF4E0` | composed with PIL from the cut-outs above; wordmark in SF Pro Rounded Black (the app's UI font), Blush Pink fill, White Warm sticker edge, Ink Plum outline (DESIGN.md palette) | 1200×630, 296 KB |
+
+Use it as `og:image` / `twitter:image`. It is a PNG (not WebP) because some
+social sites do not read WebP. The only text is the name.
+Note: SF Pro Rounded is Apple's font; check its licence before the wordmark is
+used beyond this placeholder.
+
+## How the files were checked
+
+- No image was opened by eye in the tool chain; each frame was checked by the
+  qwen vision model on the spark (cut-off parts, overlays, what the scene shows)
+  and by pixel checks (tint brightness: day > evening > night; sizes; alpha).
+- The save file was read back after launch to confirm the staged state (for
+  example, the brush is held by Ida).
+- Frames with a cut-off horse were taken again with the camera moved.
