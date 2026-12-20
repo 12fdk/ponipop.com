@@ -8,6 +8,9 @@ import brush from "../assets/media/art-brush.webp";
 import saddle from "../assets/media/art-saddle.webp";
 import horse from "../assets/media/art-horse.webp";
 import girlRiding from "../assets/media/crop-girl-riding.webp";
+import mila from "../assets/media/art-mila.webp";
+import ida from "../assets/media/art-ida.webp";
+import rosette from "../assets/media/art-rosette.webp";
 import og from "../assets/media/og-image.png";
 
 /**
@@ -32,6 +35,9 @@ export const media: Record<string, Media> = {
   "play-dress": { src: saddle, kind: "art", alt: "A brown saddle." },
   "play-ride": { src: girlRiding, kind: "art", alt: "A girl rides a saddled chestnut horse in the stable; her friend stands beside it." },
   "lost-horse": { src: horse, kind: "art", alt: "A chestnut horse with a white blaze and a pale mane." },
+  "page-parents": { src: mila, kind: "art", alt: "Mila, a smiling girl with curly hair, a pink hoodie and a horse on her T-shirt." },
+  "page-privacy": { src: ida, kind: "art", alt: "Ida, a smiling girl with long plaits, holding her riding helmet." },
+  "page-support": { src: rosette, kind: "art", alt: "A yellow rosette with long ribbons." },
 };
 
 /** The share image (1200×630) of every page: og:image and twitter:image. */

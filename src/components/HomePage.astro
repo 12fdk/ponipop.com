@@ -26,5 +26,5 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
   <Feature id="alive" data={home.alive} />
   <Feature id="stories" data={home.stories} flip night />
   <Parents data={home.parents} locale={locale} />
-  <Price data={home.price} badge={copy.badge.soon} />
+  <Price data={home.price} />
 </Base>

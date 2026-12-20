@@ -3,6 +3,7 @@ title: Privacy policy · Ponipop
 description: Ponipop collects no personal data from children or parents. No ads, no analytics, no tracking in the app. The app and the website.
 heading: Ponipop privacy policy
 draft: "Draft. This policy is not final yet. Fields in [brackets] are still to be filled in."
+media: page-privacy
 ---
 
 Last updated: [date of the final version]
