@@ -218,7 +218,7 @@ The text below is kept for later.
 - **Goal:** the parent's "is it safe?" answered in one glance; send them to
   /parents for detail.
 - **Headline:** "Safe by design, not by setting."
-- **Sub-line:** "No ads. No chat. No data collected. No reading needed."
+- **Sub-line:** "These are rules built into the game, not settings you have to find. There is nothing to switch on and nothing your child can switch off."
 - **Body:** six icon tiles, one line each:
   1. **No ads, ever.** "Not ours, not anyone's."
   2. **No chat, no strangers.** "Your child plays alone, or with a friend
