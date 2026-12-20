@@ -10,14 +10,17 @@ const { data } = Astro.props;
 <section id="play" class="section wrap" aria-labelledby="play-title">
   <h2 id="play-title">{data.title}</h2>
   <p class="lead">{data.lead}</p>
-  <!-- The items stand on a wooden shelf, like props on a drop line in the app. -->
+  <!-- The items stand on a wooden shelf, like props on a drop line in the app: one long shelf
+       on wide screens, one shelf per row (a plank under each card, joined) on narrow screens. -->
   <ul class="items shelf">
     {
       data.items.map((item, i) => (
-        <li class="sticker" style={`--tilt: ${[-1.2, 0.8, -0.5, 1.1][i % 4]}deg`}>
-          <MediaSlot slot={item.media ?? `play-${i + 1}`} ratio="1/1" />
-          <h3>{item.title}</h3>
-          <p>{item.text}</p>
+        <li class="shelf" style={`--tilt: ${[-1.2, 0.8, -0.5, 1.1][i % 4]}deg`}>
+          <div class="card sticker">
+            <MediaSlot slot={item.media ?? `play-${i + 1}`} ratio="auto" class="art-box" />
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
         </li>
       ))
     }
@@ -28,16 +31,34 @@ const { data } = Astro.props;
   .section { padding-top: var(--space-5); }
   .items {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
-    align-items: end;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 1fr;
     gap: var(--space-3);
     margin: var(--space-4) 0 0;
     padding-inline: 0;
     list-style: none;
   }
-  li {
+  .card {
+    height: 100%;
     padding: var(--space-2) var(--space-2) var(--space-1);
     transform: rotate(var(--tilt));
+  }
+  /* One box height for all art; MediaSlot never scales a cut-out above its own size, so the small
+     brush (139 px tall) sets it and the bigger art shrinks to match. */
+  .card :global(.art-box) { height: 140px; }
+  .card :global(.art-box img) { max-height: 140px; }
+  .card :global([data-slot="play-ride"] img) { border: var(--outline) solid var(--line); border-radius: var(--radius); }
+  /* Narrow (2 columns): each row gets its own shelf, drawn by the first card across both. */
+  .items.shelf { padding-bottom: 0; }
+  .items.shelf::after { display: none; }
+  li.shelf:nth-child(odd)::after { right: calc(-100% - var(--space-3) - 12px); }
+  li.shelf:nth-child(even)::after { display: none; }
+  @media (min-width: 720px) {
+    .items { grid-template-columns: repeat(4, 1fr); }
+    .items.shelf { padding-bottom: 22px; }
+    .items.shelf::after { display: block; }
+    li.shelf { padding-bottom: 0; }
+    li.shelf:nth-child(odd)::after { display: none; }
   }
   h3 { margin-top: var(--space-2); }
   li p { font-size: var(--step--1); margin-bottom: var(--space-1); }
