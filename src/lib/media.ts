@@ -1,7 +1,7 @@
 import type { ImageMetadata } from "astro";
 import stableDay from "../assets/media/screen-stable-day.webp";
-import horseTack from "../assets/media/screen-horse-tack.webp";
-import night from "../assets/media/screen-night.webp";
+import girlBrush from "../assets/media/screen-girl-brush.webp";
+import evening from "../assets/media/screen-evening.webp";
 import shop from "../assets/media/screen-shop.webp";
 import apples from "../assets/media/art-apples.webp";
 import brush from "../assets/media/art-brush.webp";
@@ -27,8 +27,8 @@ export interface Media {
 
 export const media: Record<string, Media> = {
   hero: { src: stableDay, kind: "screen", alt: "The Ponipop stable by day: a chestnut horse in its open stall, two girls beside it, a hay bale and a water bucket." },
-  alive: { src: horseTack, kind: "screen", alt: "A chestnut horse with a brown saddle and a pink bridle stands in the stable between two girls." },
-  stories: { src: night, kind: "screen", alt: "The stable at night in soft colours: the horse rests behind its closed stall door, the girls stand nearby." },
+  alive: { src: girlBrush, kind: "screen", alt: "Grooming time: a girl holds a pink brush and a bucket beside the chestnut horse, her friend in a pink jacket next to her." },
+  stories: { src: evening, kind: "screen", alt: "The stable in warm evening light: the chestnut horse steps out of its stall, one girl stands by a hay bale with a riding helmet, the other holds a bucket." },
   price: { src: shop, kind: "screen", alt: "The play shop open over the stable: apples, a sack of feed, a box and a bucket, each priced in pretend coins." },
   "play-feed": { src: apples, kind: "art", alt: "A basket of red and green apples." },
   "play-groom": { src: brush, kind: "art", alt: "A pink grooming brush." },
