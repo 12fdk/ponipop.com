@@ -48,6 +48,10 @@ const { data, badge, locale } = Astro.props;
   @media (min-width: 900px) {
     .grid { grid-template-columns: 5fr 6fr; }
   }
+  /* Phones: the game picture goes first, so it is in the first screen (#11). */
+  @media (max-width: 899.98px) {
+    .hero :global(.shot) { order: -1; }
+  }
   .tags { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0 0 var(--space-3); padding: 0; list-style: none; }
   .tags li {
     padding: 0.2rem 0.9rem;
