@@ -427,6 +427,9 @@ App Store before it takes effect.
 **Intro:** "Most answers are below. If not, write to us. A real person
 answers." (No reply time until the owner sets one.)
 
+**Contact button** (under the headline, a sticker button that opens
+email): "Email support: support@12f.dk".
+
 Sections:
 
 1. **FAQ** (§7).

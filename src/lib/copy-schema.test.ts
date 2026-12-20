@@ -25,6 +25,10 @@ describe("copy schema", () => {
 
 describe("page schema", () => {
   it.each(pages)("accepts %s", (f) => expect(pageSchema.safeParse(frontMatter(f)).error).toBeUndefined());
+  it("rejects a contact button without a real email", () => {
+    expect(pageSchema.safeParse({ ...frontMatter("support.md"), contact: { label: "Email", email: "support" } }).success).toBe(false);
+  });
+  it("puts the support email in a contact button on /support", () => expect(frontMatter("support.md").contact.email).toBe("support@12f.dk"));
   it("marks the privacy policy as a draft", () => expect(frontMatter("privacy.md").draft).toBeTruthy());
   it("has the parents, privacy and support pages", () => expect(pages.sort()).toEqual(["parents.md", "privacy.md", "support.md"]));
 });
