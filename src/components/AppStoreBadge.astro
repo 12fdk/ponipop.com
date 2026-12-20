@@ -38,4 +38,13 @@ const { label } = Astro.props;
     box-shadow: 0 var(--lift) 0 var(--shadow);
     text-decoration: none;
   }
+  /* Not live: a tilted stamp that reads as a status, not a button (no fill, no lift). */
+  .soon {
+    color: var(--ink-plum);
+    background: transparent;
+    border-style: dashed;
+    box-shadow: none;
+    transform: rotate(-2deg);
+    cursor: default;
+  }
 </style>
