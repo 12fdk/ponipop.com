@@ -1,0 +1,33 @@
+---
+/** The app's chunky sticker button (DESIGN.md §10): outlined, 4 px offset shadow, squashes on press. */
+interface Props {
+  href: string;
+  tone?: "gold" | "pink" | "plain";
+}
+const { href, tone = "gold" } = Astro.props;
+---
+
+<a class:list={["button", tone]} href={href}><slot /></a>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    font-size: var(--step-0);
+    text-decoration: none;
+    color: var(--ink-plum);
+    border: var(--outline) solid var(--line);
+    border-radius: 999px 999px 999px 999px / 900px 999px 950px 999px;
+    box-shadow: 0 var(--lift) 0 var(--line);
+    transition: transform 160ms var(--ease-bounce), box-shadow 160ms var(--ease-bounce);
+  }
+  .gold { background: var(--hay-gold); }
+  .pink { background: var(--blush-pink); }
+  .plain { background: var(--white-warm); }
+  .button:hover { transform: translateY(-2px); box-shadow: 0 calc(var(--lift) + 2px) 0 var(--line); }
+  .button:active { transform: translateY(var(--lift)) scale(1.03, 0.95); box-shadow: 0 0 0 var(--line); }
+</style>

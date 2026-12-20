@@ -1,0 +1,89 @@
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--space-4);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--step-0);
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.12;
+  margin: 0 0 var(--space-2);
+  text-wrap: balance;
+}
+h1 { font-size: var(--step-4); letter-spacing: -0.01em; }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-1); }
+p { margin: 0 0 var(--space-2); max-width: var(--measure); text-wrap: pretty; }
+
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.wrap { width: var(--page); margin-inline: auto; }
+.lead { font-size: var(--step-1); line-height: 1.45; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Sticker: the app's chunky UI shape (DESIGN.md §10). */
+.sticker {
+  background: var(--surface);
+  border: var(--outline) solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 var(--lift) 0 var(--shadow);
+}
+
+/* Shelf: a wooden drop line that things stand on, like the app's floors and shelves (DESIGN.md §6). */
+.shelf {
+  position: relative;
+  padding-bottom: 22px;
+}
+.shelf::after {
+  content: "";
+  position: absolute;
+  inset: auto -12px 0;
+  height: 18px;
+  background: var(--wood-light);
+  border: var(--outline) solid var(--line);
+  border-radius: 10px 14px 9px 12px;
+  box-shadow: 0 6px 0 var(--shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

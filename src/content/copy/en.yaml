@@ -1,0 +1,98 @@
+# PLACEHOLDER COPY. The final words come from docs/content.md (issue #2) and replace these.
+# Facts here follow the app repo (12fdk/ponipop): docs/business.md, docs/kids-and-privacy.md.
+nav:
+  play: How it plays
+  parents: For parents
+  support: Help
+  skip: Skip to content
+footer:
+  privacy: Privacy
+  support: Help and contact
+  parents: For parents
+  company: Ponipop is made by 12f ApS, Denmark.
+badge:
+  soon: Coming soon to the App Store
+home:
+  meta:
+    title: Ponipop – a horse stable to play in, on iPad
+    description: Ponipop is a calm, open play world about horses for children aged 6 to 10 on iPad. No ads, no data collected, no text needed to play.
+  hero:
+    title: A whole horse stable, ready to play in
+    lead: Your child picks up anything, puts it anywhere, cares for the horses and makes up her own stories. No levels, no score, no rush.
+    media: hero
+  play:
+    title: Everything she touches does something
+    lead: Placeholder. Two gestures are all it takes, tap and drag. No reading needed.
+    items:
+      - title: Care for the horses
+        text: Feed an apple, fill the water, brush until the coat shines.
+        media: play-care
+      - title: Dress them up
+        text: Halters, bridles and saddles in many colours snap on with a drop.
+        media: play-dress
+      - title: Pick up anything
+        text: Every bucket, brush and hay bale can be carried and put anywhere.
+        media: play-pickup
+      - title: Ride out
+        text: Put a girl on a saddled horse and ride where you like.
+        media: play-ride
+  world:
+    title: A world to explore
+    lead: Placeholder. Wide places to walk through, each full of things to find.
+    places:
+      - title: The stable
+        text: Stalls, hay, a loft and a horse who is happy to see you.
+        media: world-stable
+      - title: The paddock
+        text: Fresh grass, fences and room to run.
+        media: world-paddock
+      - title: The meadow
+        text: A pond, flowers and a quiet place for a picnic.
+        media: world-meadow
+  parents:
+    title: Made calm, made safe
+    lead: Placeholder. The things a parent should know, in plain words.
+    promises:
+      - title: No ads
+        text: Not ours, not anyone else's.
+      - title: No data collected
+        text: No account, no sign-in, no tracking. The play world stays on the iPad.
+      - title: No text needed
+        text: Icons, pictures and sounds. A six-year-old can play alone.
+      - title: No pressure
+        text: No timers, no energy, no streaks, no messages to come back.
+      - title: A parental gate
+        text: Purchases, links and settings sit behind a grown-up task.
+      - title: Works offline
+        text: The whole game works with no network.
+    more: Read more for parents
+  price:
+    title: Free to start, packs if you like
+    lead: Placeholder. Prices follow the app's business model.
+    tiers:
+      - title: Free
+        text: The stable, the paddock and the meadow, one horse, one girl and every care item.
+      - title: Play coins
+        text: Children earn pretend coins by playing and spend them in the tack shop. Coins are never sold for real money.
+      - title: Packs for parents
+        text: New places and item sets, bought once behind the parental gate. Family Sharing is on.
+  faq:
+    title: Questions from parents
+    items:
+      - q: What age is Ponipop for?
+        a: Placeholder. Children aged 6 to 10. No reading is needed.
+      - q: Does Ponipop have ads or collect data?
+        a: Placeholder. No. There are no ads and no data leaves the iPad.
+      - q: Does it run on iPhone?
+        a: Placeholder. Ponipop is made for iPad.
+  closer:
+    title: Come and meet the horses
+    lead: Placeholder. Ponipop is coming to the App Store for iPad.
+    media: closer
+notFound:
+  meta:
+    title: Page not found – Ponipop
+    description: This page does not exist. Go back to the Ponipop home page to see the horse stable play world for iPad.
+  title: This horse wandered off
+  text: The page you looked for is not here.
+  home: Back to the stable

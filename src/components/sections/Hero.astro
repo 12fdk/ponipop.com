@@ -1,0 +1,53 @@
+---
+import type { CollectionEntry } from "astro:content";
+import MediaSlot from "../MediaSlot.astro";
+import AppStoreBadge from "../AppStoreBadge.astro";
+type Copy = CollectionEntry<"copy">["data"];
+interface Props {
+  data: Copy["home"]["hero"];
+  badge: string;
+}
+const { data, badge } = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap grid">
+    <div class="text">
+      <h1 id="hero-title">{data.title}</h1>
+      <p class="lead">{data.lead}</p>
+      <AppStoreBadge label={badge} />
+    </div>
+    <MediaSlot slot={data.media} ratio="4/3" eager sizes="(min-width: 900px) 55vw, 100vw" class="art sticker" />
+  </div>
+  <!-- Painted hills: the sky of the header meets the meadow (DESIGN.md §6, far background, no outlines). -->
+  <svg class="hills" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 C 180 20 330 30 520 62 S 880 110 1080 58 S 1330 18 1440 46 V120 H0Z" fill="#7CC57A" />
+    <path d="M0 96 C 240 70 420 84 640 100 S 1100 82 1440 92 V120 H0Z" fill="#FFF4E0" />
+  </svg>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    background: var(--sky-blue);
+    padding-block: var(--space-3) var(--space-6);
+  }
+  .grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--space-4);
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: 5fr 6fr; }
+  }
+  .text .lead { margin-bottom: var(--space-3); }
+  .hero :global(.art) { transform: rotate(1.2deg); }
+  .hills {
+    position: absolute;
+    inset: auto 0 -1px;
+    width: 100%;
+    height: clamp(60px, 9vw, 120px);
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from "astro:content";
+import MediaSlot from "../MediaSlot.astro";
+interface Props {
+  data: CollectionEntry<"copy">["data"]["home"]["play"];
+}
+const { data } = Astro.props;
+---
+
+<section id="play" class="section wrap" aria-labelledby="play-title">
+  <h2 id="play-title">{data.title}</h2>
+  <p class="lead">{data.lead}</p>
+  <!-- The items stand on a wooden shelf, like props on a drop line in the app. -->
+  <ul class="items shelf">
+    {
+      data.items.map((item, i) => (
+        <li class="sticker" style={`--tilt: ${[-1.2, 0.8, -0.5, 1.1][i % 4]}deg`}>
+          <MediaSlot slot={item.media ?? `play-${i + 1}`} ratio="1/1" sizes="(min-width: 900px) 25vw, 50vw" />
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .section { padding-top: var(--space-5); }
+  .items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+    align-items: end;
+    gap: var(--space-3);
+    margin: var(--space-4) 0 0;
+    padding-inline: 0;
+    list-style: none;
+  }
+  li {
+    padding: var(--space-2) var(--space-2) var(--space-1);
+    transform: rotate(var(--tilt));
+  }
+  h3 { margin-top: var(--space-2); }
+  li p { font-size: var(--step--1); margin-bottom: var(--space-1); }
+</style>

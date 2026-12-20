@@ -1,0 +1,37 @@
+---
+/** The home page for one locale. src/pages/index.astro renders it for English; a new locale adds a thin page that does the same. */
+import Base from "../layouts/Base.astro";
+import Hero from "./sections/Hero.astro";
+import Play from "./sections/Play.astro";
+import World from "./sections/World.astro";
+import Parents from "./sections/Parents.astro";
+import Price from "./sections/Price.astro";
+import Faq from "./sections/Faq.astro";
+import Closer from "./sections/Closer.astro";
+import { getCopy } from "../lib/copy";
+import { localeTag, type Locale } from "../lib/i18n";
+import { appJsonLd } from "../lib/seo";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = await getCopy(locale);
+const home = copy.home;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: home.faq.items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
+};
+---
+
+<Base title={home.meta.title} description={home.meta.description} locale={locale} jsonLd={[appJsonLd({ url: pageUrl, description: home.meta.description, inLanguage: localeTag[locale] }), faqLd]}>
+  <Hero data={home.hero} badge={copy.badge.soon} />
+  <Play data={home.play} />
+  <World data={home.world} />
+  <Parents data={home.parents} locale={locale} />
+  <Price data={home.price} />
+  <Faq data={home.faq} />
+  <Closer data={home.closer} badge={copy.badge.soon} />
+</Base>
