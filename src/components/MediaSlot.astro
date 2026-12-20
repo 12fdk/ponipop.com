@@ -1,11 +1,11 @@
 ---
 /**
- * A place for one image. Drop src/assets/media/<slot>.{webp,png,jpg,avif} in and it shows,
- * optimised by astro:assets; until then a labelled placeholder box keeps the layout.
+ * A place for one image. When src/lib/media.ts maps the slot to an image, it shows, optimised
+ * by astro:assets; until then a labelled placeholder box keeps the layout.
  * Slot names and sizes: docs/architecture.md §7.
  */
 import { Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
+import { media } from "../lib/media";
 
 interface Props {
   slot: string;
@@ -21,9 +21,7 @@ interface Props {
 }
 
 const { slot, ratio = "4/3", alt = "", widths = [400, 800, 1200], sizes = "(min-width: 900px) 50vw, 100vw", eager = false, class: cls } = Astro.props;
-const files = import.meta.glob<{ default: ImageMetadata }>("../assets/media/*.{webp,png,jpg,jpeg,avif}", { eager: true });
-const match = Object.entries(files).find(([path]) => path.split("/").pop()!.replace(/\.\w+$/, "") === slot);
-const image = match?.[1].default;
+const image = media[slot];
 ---
 
 <figure class:list={["media", cls]} style={`aspect-ratio: ${ratio}`} data-slot={slot}>

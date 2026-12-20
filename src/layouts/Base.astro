@@ -12,7 +12,7 @@ interface Props {
   description: string;
   locale?: Locale;
   noindex?: boolean;
-  /** Share image, a site path (1200×630). Left out until the media of issue #3 exists. */
+  /** Share image (1200×630): an imported image's .src, which already carries the base path. */
   image?: string;
   /** Extra JSON-LD nodes for this page. */
   jsonLd?: object[];
@@ -21,7 +21,7 @@ interface Props {
 const { title, description, locale = defaultLocale, noindex = false, image, jsonLd = [] } = Astro.props;
 const copy = await getCopy(locale);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = image ? new URL(url(image), Astro.site).href : undefined;
+const ogImage = image ? new URL(image, Astro.site).href : undefined;
 ---
 
 <!doctype html>

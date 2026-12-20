@@ -135,10 +135,11 @@ The copy in `en.yaml` is **placeholder**. The real words come from `docs/content
 Images (issue #3) follow `DESIGN.md`: storybook gouache, made with ComfyUI from the app's
 approved art; screenshots show the real game.
 
-- **Where:** `src/assets/media/<slot>.{webp,png,jpg,avif}`. `MediaSlot` finds a file by its
-  slot name and renders it with `astro:assets` (`<Image>`, WebP, `srcset`, lazy except the
-  hero). With no file, it shows a labelled placeholder box of the same shape, so the layout
-  is final before the art exists.
+- **Where:** the masters are in `src/assets/media/` (list and sources: `docs/media.md`,
+  issue #3). `src/lib/media.ts` maps a slot name to an imported file; `MediaSlot` renders
+  the mapped image with `astro:assets` (`<Image>`, WebP, `srcset`, lazy except the hero).
+  With no mapping it shows a labelled placeholder box of the same shape, so the layout is
+  final before the art is chosen. Only imported files are copied into the build.
 - **Slots now:**
 
   | Slot | Shape | Shown at (max) | Master size |
@@ -147,13 +148,14 @@ approved art; screenshots show the real game.
   | `play-care`, `play-dress`, `play-pickup`, `play-ride` | 1:1 | ~260 px | 800 × 800 |
   | `alive`, `stories` | 4:3 | ~560 px | 1200 × 900 |
   | `world-stable`, `world-paddock`, `world-tackshop` | 16:10 | 460 px | 1200 × 750 |
-  | share image `og-home` (`public/media/og-home.png`) | 1200 × 630 | | 1200 × 630 |
+  | share image (`src/assets/media/og-image.png`) | 1200 × 630 | | 1200 × 630 |
   | App Store badge | Apple's official SVG, `public/badges/` | | |
 
-  A new slot is a new `media:` name in the copy plus a file with that name.
+  A new slot is a new `media:` name in the copy plus an entry in `src/lib/media.ts`.
 - **Alt text:** the copy file says what a picture shows; decorative pictures get `alt=""`.
-- `public/` is only for files that must keep their URL (share image, badges, favicon).
-- The share image: pass `image="/media/og-home.png"` to `Base` once it exists.
+- `public/` is only for files that must keep their URL (badges, favicon).
+- The share image: `Base` takes an `image` prop; the follow-up imports `og-image.png` and
+  passes its `.src` (already has the base path; `Base` makes it absolute).
 
 ## 8. Performance and accessibility
 
