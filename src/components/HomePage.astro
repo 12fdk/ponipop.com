@@ -3,7 +3,6 @@
 import Base from "../layouts/Base.astro";
 import Hero from "./sections/Hero.astro";
 import Play from "./sections/Play.astro";
-import World from "./sections/World.astro";
 import Parents from "./sections/Parents.astro";
 import Price from "./sections/Price.astro";
 import Feature from "./sections/Feature.astro";
@@ -21,12 +20,11 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <Base title={home.meta.title} description={home.meta.description} locale={locale} jsonLd={[appJsonLd({ url: pageUrl, description: home.meta.description, inLanguage: localeTag[locale] })]}>
-  <!-- Sections in the order of docs/content.md §3. -->
+  <!-- Sections in the order of docs/content.md §3 (§3.5, the planned places, is left out: owner, 2026-12-20). -->
   <Hero data={home.hero} badge={copy.badge.soon} locale={locale} />
   <Play data={home.play} />
   <Feature id="alive" data={home.alive} />
   <Feature id="stories" data={home.stories} flip night />
-  <World data={home.world} soon={copy.soon} />
   <Parents data={home.parents} locale={locale} />
   <Price data={home.price} badge={copy.badge.soon} />
 </Base>

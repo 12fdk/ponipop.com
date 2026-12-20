@@ -21,8 +21,9 @@ look at it with a parent.
   `DESIGN.md` first.
 - **Same genre, our own game:** never name, show or imitate another game.
 - **Child safety:** nothing scary, violent, romantic or brand-related, in words or pictures.
-- **No tracking:** no analytics, cookies or third-party hosts (fonts, scripts) until the
-  owner decides otherwise (`docs/architecture.md` §10). Any change updates `/privacy/`.
+- **Analytics:** only cookieless Umami on our own server (owner, 2026-12-20,
+  `docs/architecture.md` §10). No cookies, no other third-party hosts (fonts, scripts).
+  Any change updates `/privacy/`. Never analytics in the app.
 - **Facts must match the app repo:** prices and packs (`docs/business.md`), privacy
   (`docs/kids-and-privacy.md`). The app is not on the App Store yet: no App Store link
   until `APP_LIVE` in `src/lib/app.ts` is true.

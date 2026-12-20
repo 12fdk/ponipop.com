@@ -1,10 +1,13 @@
 ---
 import { localeUrl, type Locale } from "../lib/i18n";
+import { APP_LIVE } from "../lib/app";
 interface Props {
   locale: Locale;
   nav: { play: string; parents: string; support: string };
+  /** The "Coming soon" sticker, shown until the app is live (then the App Store badge goes here). */
+  soon: string;
 }
-const { locale, nav } = Astro.props;
+const { locale, nav, soon } = Astro.props;
 const here = Astro.url.pathname;
 const links = [
   { href: localeUrl(locale, "/") + "#play", label: nav.play },
@@ -21,11 +24,27 @@ const links = [
         {links.map((l) => <li><a href={l.href} aria-current={here === l.href ? "page" : undefined}>{l.label}</a></li>)}
       </ul>
     </nav>
+    {!APP_LIVE && <p class="soon">{soon}</p>}
   </div>
 </header>
 
 <style>
   .site-header { background: var(--sky-blue); }
+  .soon {
+    margin: 0;
+    padding: 0.3rem 1rem;
+    font-weight: 600;
+    background: var(--hay-gold);
+    border: var(--outline) solid var(--line);
+    border-radius: 999px 999px 999px 999px / 900px 999px 950px 999px;
+    box-shadow: 0 var(--lift) 0 var(--line);
+    transform: rotate(-3deg);
+  }
+  nav { margin-left: auto; }
+  /* Phones: logo and sticker on top, the links below. */
+  @media (max-width: 560px) {
+    nav { order: 2; width: 100%; margin-left: 0; }
+  }
   .bar {
     display: flex;
     flex-wrap: wrap;

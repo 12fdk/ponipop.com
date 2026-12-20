@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import AppStoreBadge from "../AppStoreBadge.astro";
+import MediaSlot from "../MediaSlot.astro";
 interface Props {
   data: CollectionEntry<"copy">["data"]["home"]["price"];
   badge: string;
@@ -12,6 +13,7 @@ const tones = ["var(--meadow-green)", "var(--hay-gold)", "var(--lavender)"];
 <section class="wrap price" aria-labelledby="price-title">
   <h2 id="price-title">{data.title}</h2>
   <p class="lead">{data.lead}</p>
+  <div class="grid">
   <ul>
     {
       data.tiers.map((t, i) => (
@@ -22,16 +24,20 @@ const tones = ["var(--meadow-green)", "var(--hay-gold)", "var(--lavender)"];
       ))
     }
   </ul>
+  <MediaSlot slot={data.media} sizes="(min-width: 900px) 45vw, 100vw" class="shot" />
+  </div>
   <div class="cta"><AppStoreBadge label={badge} /></div>
 </section>
 
 <style>
   .price { margin-top: var(--space-6); }
+  .grid { display: grid; gap: var(--space-4); align-items: center; margin-top: var(--space-4); }
+  @media (min-width: 900px) { .grid { grid-template-columns: 1fr 1.1fr; } }
+  .price :global(.shot) { transform: rotate(1deg); }
   ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
     gap: var(--space-3);
-    margin: var(--space-4) 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
   }

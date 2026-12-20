@@ -8,3 +8,9 @@ export function joinBase(base: string, path: string): string {
 export function url(path = "/"): string {
   return joinBase(import.meta.env.BASE_URL, path);
 }
+
+/** Puts the base in front of root links in rendered Markdown (href="/privacy/"), so text pages link like url() does. */
+export function linksWithBase(html: string, base: string): string {
+  const b = joinBase(base, "/");
+  return html.replace(/href="(\/(?!\/)[^"]*)"/g, (all, path: string) => (path.startsWith(b) ? all : `href="${joinBase(b, path)}"`));
+}

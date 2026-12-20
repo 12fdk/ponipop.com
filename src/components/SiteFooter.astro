@@ -2,7 +2,7 @@
 import { localeUrl, type Locale } from "../lib/i18n";
 interface Props {
   locale: Locale;
-  footer: { privacy: string; support: string; parents: string; company: string };
+  footer: { privacy: string; support: string; parents: string; company: string; promise: string };
 }
 const { locale, footer } = Astro.props;
 ---
@@ -16,6 +16,7 @@ const { locale, footer } = Astro.props;
         <li><a href={localeUrl(locale, "/support/")}>{footer.support}</a></li>
       </ul>
     </nav>
+    <p>{footer.promise}</p>
     <p>{footer.company}</p>
   </div>
 </footer>

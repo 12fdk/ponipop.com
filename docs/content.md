@@ -6,8 +6,9 @@ meta and Open Graph text, and the search terms each page targets.
 Issue #2. The Astro scaffold (#1) wires this copy into pages; screenshots
 and art come from #3.
 
-**Status: draft for the owner (2026-12-20).** Lines marked **(owner)** need
-a decision. Lines marked **(planned)** describe something the app does not
+**Status: owner decisions of 2026-12-20 applied (§10); shipped in
+`src/content/` (issue #7).** Lines marked **(owner)** needed
+a decision; §10 records the answers. Lines marked **(planned)** describe something the app does not
 have yet; the site must say "coming" for them until they ship.
 
 Sources (the app repo `12fdk/ponipop`, private; the app docs win when they
@@ -65,11 +66,12 @@ website copy that the plan links to.
 | The world saves itself; everything stays where she left it | true (test app) | test-app #9 |
 | Every touch gives motion and a soft sound; no failure sounds | true | audio §1 |
 | Characters make happy non-word sounds; no words to translate | planned (recorded voices) | audio §5 |
+| No spoken words anywhere in the game, not even at the parental gate (it shows a grown-up picture sign and a hold-to-open button) | decided (owner, 2026-12-20; app PR #64) | kids-and-privacy §3.3, audio §1 |
 | Four girls, one of them uses a wheelchair as a normal part of the cast | planned (2 girls in the test app) | characters §3 |
 | A horse is never sad, sick, thin or dirty because of the child | true (rule) | game-design §5 |
 | Pretend coins from caring for the horse; buy new things in a play shop | true (coin jar refill by care, play shop prototype) | business §3, test-app #7 |
 | Coins are never sold for real money | decided | business §3.4 |
-| More places: stable yard, paddock, riding arena, tack shop, family house | planned for first release **(owner: release split)** | world §4 |
+| More places: stable yard, paddock, riding arena, tack shop, family house | planned for first release; **not shown on the site** (owner, 2026-12-20) | world §4 |
 | Later places: vet clinic, meadow and pond, horse show | planned, later | world §4 |
 | Horse creator and girl wardrobe | planned | characters §6 |
 | Hand-painted storybook look | true (style), art still in progress | DESIGN §1 |
@@ -88,8 +90,8 @@ website copy that the plan links to.
 | No push notifications, no daily rewards, no streaks, no "come back" messages | decided rule | game-design §5 |
 | Works offline; the whole game needs no network | decided rule | CLAUDE.md |
 | App Store Kids Category, age band 6–8 | decided, not yet submitted | kids-and-privacy §2 |
-| Free to download, with a complete free base: stable, paddock, meadow, one horse, one girl, every care item | decided **(owner: base places vs world.md release split, see §9)** | business §2 |
-| Optional packs for parents: item pack $2.99, place pack $3.99, everything bundle from $14.99 | decided, prices may change before launch | business §6 |
+| Free to download, with a free base: the stable, one horse, one girl, every care item; **several more free places, none built yet** (the site names none) | decided (owner, 2026-12-20) | business §2 |
+| Optional packs for parents: item packs and place packs | decided; **no prices on the site** until they are final (owner, 2026-12-20) | business §6 |
 | Packs are one-time purchases (non-consumable), no subscription | decided | business §5 |
 | Family Sharing on for all packs | decided | business §5 |
 | Restore purchases in the parent area | decided | business §5 |
@@ -102,8 +104,8 @@ website copy that the plan links to.
 | Fact | Status |
 |---|---|
 | Static site on GitHub Pages (later ponipop.com) | true |
-| No cookies, no analytics, no tracking pixels, no embedded third-party content (no YouTube, no Google Fonts: fonts are self-hosted) | **(owner)** proposed; the privacy draft in §5 assumes it |
-| No newsletter or email form | **(owner)** proposed; a form would collect parents' data |
+| Cookieless Umami (self-hosted, umami.robert-jensen.dk; website "ponipop.com", counts only on ponipop.com via `data-domains`). No cookies, no tracking pixels, no embedded third-party content (no YouTube, no Google Fonts: fonts are self-hosted). The app never uses Umami | decided (owner, 2026-12-20); `/privacy/` §2 says so |
+| No newsletter or email form, no pre-order sign-up | decided (owner, 2026-12-20) |
 | GitHub (the host) may log IP addresses for security | true (GitHub's own policy) |
 | IndexNow pings search engines on each deploy (no visitor data) | planned (global rule for every 12f site) |
 
@@ -121,7 +123,7 @@ Header: logo (left) · "For parents" · "Support" · App Store badge or
 Footer: "For parents" · "Privacy" · "Support" · "© 2026 12f ApS" ·
 one line: "No ads. No chat. No data collected."
 
-No other pages at launch. A Danish version is a later option **(owner)**.
+No other pages at launch. English only for now (owner, 2026-12-20); Danish maybe later.
 
 ## 3. Home page
 
@@ -193,7 +195,10 @@ it is a "Coming soon to the App Store" sticker that is not a link
   with the lantern in her hand.
 - **CTA:** none.
 
-### 3.5 A growing horse world (planned)
+### 3.5 A growing horse world (planned) — LEFT OUT
+
+**Not on the site** (owner, 2026-12-20): no planned places until they ship.
+The text below is kept for later.
 
 - **Goal:** show where the game is going without promising dates.
 - **Headline:** "The stable is just the start."
@@ -292,14 +297,13 @@ answer just gives a new sum."
 
 ### Money: what is free, what costs
 - **Free:** the stable, a horse, a girl and every item needed to care for
-  the horse. **(owner: list the free places, §9 Q1)**
+  the horse. More free places are planned; they are not built yet (§10).
 - **Pretend coins:** your child earns them by caring for the horse and
   finding them in the world, and spends them in a play shop. They are not
   for sale, at any price.
 - **Packs for grown-ups:** new places and themed item sets are one-time
-  purchases in the parent area. Planned prices: item pack $2.99, place
-  pack $3.99, everything bundle from $14.99 (local prices follow Apple's
-  tables).
+  purchases in the parent area. Prices are not set yet (no prices on the
+  site, §10).
 - **No subscription.** Family Sharing is on, so brothers and sisters on
   other iPads get your packs too. "Restore purchases" is in the parent
   area.
@@ -378,9 +382,10 @@ leave the app or start a purchase alone.
 
 ### 2. The website
 
-The website uses no cookies, no analytics, no ads and no tracking. It does
-not load fonts, videos or scripts from other companies. It has no forms.
-[owner: confirm; change this section if analytics or a form is added.]
+The website counts visits with Umami, an open-source analytics tool that
+we run on our own server. It uses no cookies and stores no personal data
+(the shipped wording is in `src/content/pages/en/privacy.md`). The app
+never uses Umami. The website has no ads, no forms and no other tracking.
 
 The website is hosted by GitHub Pages (GitHub, Inc.). GitHub may log
 visitors' IP addresses for security and to keep the service running; see
@@ -420,7 +425,7 @@ App Store before it takes effect.
 
 **Headline:** "Help and questions"
 **Intro:** "Most answers are below. If not, write to us. A real person
-answers, usually within [two working days] **(owner)**."
+answers." (No reply time until the owner sets one.)
 
 Sections:
 
@@ -431,7 +436,7 @@ Sections:
    page (reportaproblem.apple.com); Apple handles all payments."
 3. **Start over:** "To reset the play world, open the parent area and
    choose reset. This cannot be undone."
-4. **Contact:** "Email [support email] **(owner)**. Please tell us your
+4. **Contact:** "Email support@12f.dk. Please tell us your
    iPad model and what happened. Never send photos of your child."
 
 The page shows the email address as plain text (mailto link), not a form.
@@ -484,8 +489,7 @@ Used on /support; the first six also go in FAQPage structured data on
     Yes. The whole game works offline.
 
 11. **Which iPads does it run on?**
-    [iPadOS version and models, owner to fill in from the build settings.]
-    It is made for iPad in landscape. There is no iPhone version.
+    Any iPad with iPadOS 17 or later. It is made for iPad in landscape. There is no iPhone version.
 
 12. **Will there be more horses and places?**
     Yes. More places and horses are planned, as free updates and as
@@ -552,23 +556,25 @@ the picture ("a girl brushes a chestnut horse in a cosy stable"). Search
 Console (`gsc-query`) checks real queries after launch; update this table
 then.
 
-## 10. Open questions for the owner
+## 10. Owner decisions (answered 2026-12-20)
 
-1. **Free places.** `docs/business.md` says the free base is stable,
-   paddock, meadow; `docs/world.md` puts the meadow in "later" and the
-   paddock in the first release. Which places are free at launch?
-2. **Website privacy:** no analytics and no cookies on the site (as in §5)?
-   Or cookieless Umami (then the policy and §1.3 change)?
-3. **No email sign-up** before launch (proposed: none, it collects parents'
-   data)? Or an App Store pre-order page?
-4. **Support email** and the answer time; company address and CVR for the
-   policy.
-5. **"Girls" or "children"** in copy: the game is made for girls, the cast
-   is girls; the site says "children" in headings and "she" in story copy.
-   OK?
-6. **Section 3.5** (the growing world): show planned places with "coming"
-   stickers, or leave the section out until launch?
-7. **Prices on the site:** show the planned USD prices on /parents, or only
-   say "one-time purchases" until they are final?
-8. **Minimum iPadOS and models** for FAQ 11.
-9. **Language:** English only at launch, Danish later?
+The questions that were open, with the owner's answers. The site copy in
+`src/content/` follows them.
+
+1. **Free places:** several places will be free, but none are built yet.
+   The site says so and lists none.
+2. **Website privacy:** cookieless Umami on the site (never in the app);
+   `/privacy/` §2 describes it.
+3. **Sign-up:** none (no email form, no pre-order page).
+4. **Support email:** support@12f.dk. Company: 12F ApS, CVR 45362957,
+   Denmark (from 12f.dk). **Still missing:** the street address (12f.dk
+   does not show it), the reply time, the content-server provider and log
+   retention, the email retention time. `/privacy/` keeps these in
+   [brackets] and shows a "Draft" note.
+5. **Wording:** "children" (and "your child", "they" in story copy).
+6. **Section 3.5:** left out.
+7. **Prices:** none on the site for now.
+8. **Devices:** iPad only, iPadOS 17.0 or later (app `project.yml`).
+9. **Language:** English only for now.
+10. **No spoken words** in the game, including the parental gate (app
+    PR #64). The site never mentions a spoken prompt.
