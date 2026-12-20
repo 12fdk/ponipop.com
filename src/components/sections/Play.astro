@@ -15,7 +15,7 @@ const { data } = Astro.props;
     {
       data.items.map((item, i) => (
         <li class="sticker" style={`--tilt: ${[-1.2, 0.8, -0.5, 1.1][i % 4]}deg`}>
-          <MediaSlot slot={item.media ?? `play-${i + 1}`} ratio="1/1" sizes="(min-width: 900px) 25vw, 50vw" />
+          <MediaSlot slot={item.media ?? `play-${i + 1}`} ratio="1/1" />
           <h3>{item.title}</h3>
           <p>{item.text}</p>
         </li>

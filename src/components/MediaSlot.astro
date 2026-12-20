@@ -1,54 +1,67 @@
 ---
 /**
- * A place for one image. When src/lib/media.ts maps the slot to an image, it shows, optimised
- * by astro:assets; until then a labelled placeholder box keeps the layout.
- * Slot names and sizes: docs/architecture.md §7.
+ * A place for one image, by slot name (src/lib/media.ts). A screenshot sits in a rounded,
+ * device-like frame (not a real Apple frame); a cut-out shows whole, never larger than its own
+ * size. With no mapping, a labelled placeholder box keeps the layout.
  */
 import { Image } from "astro:assets";
 import { media } from "../lib/media";
 
 interface Props {
   slot: string;
-  /** Width / height, e.g. "4/3". The box keeps this shape with or without an image. */
+  /** Width / height of the box, e.g. "4/3". */
   ratio?: string;
-  /** What the picture shows. Empty for decoration. */
-  alt?: string;
-  /** Rendered widths for srcset. */
+  /** Rendered widths for srcset (screenshots). */
   widths?: number[];
   sizes?: string;
   eager?: boolean;
   class?: string;
 }
 
-const { slot, ratio = "4/3", alt = "", widths = [400, 800, 1200], sizes = "(min-width: 900px) 50vw, 100vw", eager = false, class: cls } = Astro.props;
-const image = media[slot];
+const { slot, ratio = "4/3", widths = [480, 800, 1200, 1600], sizes = "(min-width: 900px) 50vw, 100vw", eager = false, class: cls } = Astro.props;
+const m = media[slot];
+// A cut-out is shown at most at its own size; 2x for sharp screens where the master allows.
+const artWidths = m && m.kind === "art" ? [...new Set([Math.min(m.src.width, 260), Math.min(m.src.width, 520)])] : [];
 ---
 
-<figure class:list={["media", cls]} style={`aspect-ratio: ${ratio}`} data-slot={slot}>
-  {
-    image ? (
-      <Image src={image} alt={alt} widths={widths} sizes={sizes} format="webp" loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} />
-    ) : (
-      <div class="placeholder" role="img" aria-label={alt || undefined} aria-hidden={alt ? undefined : "true"}>
+{
+  m?.kind === "screen" ? (
+    <figure class:list={["media", "screen", cls]} data-slot={slot}>
+      <Image src={m.src} alt={m.alt} widths={widths.filter((w) => w <= m.src.width)} sizes={sizes} format="webp" quality={72} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} />
+    </figure>
+  ) : m?.kind === "art" ? (
+    <figure class:list={["media", "art", cls]} style={`aspect-ratio: ${ratio}`} data-slot={slot}>
+      <Image src={m.src} alt={m.alt} widths={artWidths} sizes={`${artWidths[0]}px`} format="webp" loading={eager ? "eager" : "lazy"} style={`max-width: min(100%, ${m.src.width}px)`} />
+    </figure>
+  ) : (
+    <figure class:list={["media", cls]} style={`aspect-ratio: ${ratio}`} data-slot={slot}>
+      <div class="placeholder" aria-hidden="true">
         <span>{slot}</span>
         <span class="ratio">{ratio}</span>
       </div>
-    )
-  }
-</figure>
+    </figure>
+  )
+}
 
 <style>
-  .media {
-    margin: 0;
-    width: 100%;
-    overflow: hidden;
-    border-radius: var(--radius);
+  .media { margin: 0; width: 100%; }
+  /* The iPad-like card: a thick Ink Plum bezel with soft wonky corners, the screen inside. */
+  .screen {
+    padding: clamp(6px, 1.2vw, 12px);
+    background: var(--ink-plum);
+    border: var(--outline) solid var(--line);
+    border-radius: 30px 26px 32px 24px / 26px 32px 24px 30px;
+    box-shadow: 0 var(--lift) 0 var(--shadow), 0 18px 40px -18px rgb(74 59 92 / 0.45);
   }
-  .media :global(img) {
+  .screen :global(img) {
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
+    border-radius: 18px 16px 20px 14px / 16px 20px 14px 18px;
   }
+  .art { display: grid; place-items: end center; }
+  .art :global(img) { width: auto; max-height: 100%; object-fit: contain; filter: drop-shadow(0 6px 0 rgb(74 59 92 / 0.12)); }
   .placeholder {
     height: 100%;
     display: grid;
@@ -61,7 +74,7 @@ const image = media[slot];
       repeating-linear-gradient(-45deg, transparent 0 14px, rgb(255 253 248 / 0.55) 14px 28px),
       color-mix(in srgb, var(--wood-light) 35%, var(--cream));
     border: var(--outline) dashed var(--line);
-    border-radius: inherit;
+    border-radius: var(--radius);
   }
   .ratio { opacity: 0.7; }
 </style>

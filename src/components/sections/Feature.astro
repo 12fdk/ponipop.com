@@ -15,7 +15,7 @@ const { id, data, flip = false, night = false } = Astro.props;
 
 <section class:list={["feature", { night }]} aria-labelledby={`${id}-title`}>
   <div class:list={["wrap", "grid", { flip }]}>
-    <MediaSlot slot={data.media} ratio="4/3" sizes="(min-width: 900px) 50vw, 100vw" class="sticker" />
+    <MediaSlot slot={data.media} sizes="(min-width: 900px) 50vw, 100vw" class="shot" />
     <div>
       <h2 id={`${id}-title`}>{data.title}</h2>
       <p class="lead">{data.lead}</p>
@@ -31,6 +31,8 @@ const { id, data, flip = false, night = false } = Astro.props;
     padding-block: var(--space-5);
     background: color-mix(in srgb, var(--lavender) 35%, var(--cream));
   }
+  .feature :global(.shot) { transform: rotate(-0.8deg); }
+  .flip :global(.shot) { transform: rotate(0.8deg); }
   .grid { display: grid; gap: var(--space-4); align-items: center; }
   @media (min-width: 900px) {
     .grid { grid-template-columns: 1fr 1fr; }

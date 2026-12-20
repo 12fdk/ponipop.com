@@ -24,7 +24,7 @@ The look and the rules come from the app repo: `DESIGN.md` (style bible),
 | SEO | `@astrojs/sitemap`, JSON-LD in `src/lib/seo.ts` | |
 | Tests | `astro check`, Vitest, build, link check | §12 |
 | Hosting | GitHub Pages, deployed by GitHub Actions | §11 |
-| Client JS | **none** | FAQ uses `<details>`; the world strip is CSS scroll-snap |
+| Client JS | **none** of our own (only the Umami tag, §10) | FAQ uses `<details>` |
 
 ## 2. Folder layout
 
@@ -41,7 +41,7 @@ src/
   layouts/Base.astro       <head> (meta, OG, canonical, JSON-LD), header, main, footer
   components/              HomePage, ContentPage, SiteHeader, SiteFooter, MediaSlot,
                            StickerButton, AppStoreBadge
-  components/sections/     Hero, Play, Feature, World, Parents, Price, Faq
+  components/sections/     Hero, Play, Feature, Parents, Price, Faq
   lib/                     url.ts, i18n.ts, copy.ts, app.ts, seo.ts (+ *.test.ts)
   pages/                   index, parents/, privacy/, support/, 404, robots.txt.ts
 scripts/check-links.mjs    link check of dist/
@@ -71,9 +71,9 @@ Home page sections, in the order of `docs/content.md` §3 (each a component in
 | What your child does | `Play` | Four play tiles (feed, groom, dress, ride) standing on a wooden shelf |
 | The horse is alive | `Feature` | Picture + text |
 | Your own stories | `Feature` (`flip night`) | Picture + text on a Lavender evening band |
-| A growing horse world | `World` | Places as a strip you pan through, like the wide scenes in the app; planned places carry a "Coming" sticker (`soon: true`) |
+| A growing horse world | — | Left out until places ship (owner, 2026-12-20). The `World` strip of #1 is in git history (commit 49d8d7d) |
 | Made for parents to trust | `Parents` | The promises, calm Ink Plum on Cream, link to /parents |
-| Price, plainly | `Price` | Free, play coins, packs for parents; App Store badge |
+| Price, plainly | `Price` | Free, play coins, packs for parents (no prices yet), the shop screenshot; App Store badge |
 
 The FAQ (`Faq`, `docs/content.md` §7) is on `/support/` with FAQPage JSON-LD
 (`<ContentPage faq />`).
@@ -120,15 +120,18 @@ All links go through `localeUrl(locale, path)`, so the base path and prefix are 
 
 Copy lives apart from layout, in Astro content collections (`src/content.config.ts`):
 
-- **`copy`**: one YAML file per locale with the nav, footer, App Store badge label, every
-  home page section (title, lead, items with an optional `media` slot name and `soon`
-  flag), the FAQ and the 404 text. The schema checks title and description lengths (titles 10–60,
-  descriptions 50–160 characters).
+- **`copy`**: one YAML file per locale with the nav, footer, App Store badge labels (long,
+  and the short header sticker), every home page section (title, lead, items with an
+  optional `media` slot name), the FAQ (`faq.parents`: how many items also show on
+  /parents) and the 404 text. The schema checks title and description lengths (titles
+  10–60, descriptions 50–160 characters).
 - **`pages`**: one Markdown file per text page and locale, front matter `title`,
-  `description`, `heading`.
+  `description`, `heading`, optional `draft` (a visible note; the privacy policy has one
+  until the owner signs it off). Root links (`/privacy/`) get the base path from
+  `linksWithBase()` in `src/lib/url.ts`.
 
-The copy in `en.yaml` is **placeholder**. The real words come from `docs/content.md`
-(issue #2) and go into these files; no component needs to change.
+The schemas are in `src/lib/copy-schema.ts`, so Vitest checks the copy files too. The words
+come from `docs/content.md` (issue #7 wired them in); its §1 stays the source of facts.
 
 ## 7. Media
 
@@ -140,22 +143,28 @@ approved art; screenshots show the real game.
   the mapped image with `astro:assets` (`<Image>`, WebP, `srcset`, lazy except the hero).
   With no mapping it shows a labelled placeholder box of the same shape, so the layout is
   final before the art is chosen. Only imported files are copied into the build.
-- **Slots now:**
+- **Slots now** (`src/lib/media.ts`; each entry has `src`, `alt` and `kind`):
 
-  | Slot | Shape | Shown at (max) | Master size |
-  |---|---|---|---|
-  | `hero` | 4:3 | ~640 px wide | 1600 × 1200 |
-  | `play-care`, `play-dress`, `play-pickup`, `play-ride` | 1:1 | ~260 px | 800 × 800 |
-  | `alive`, `stories` | 4:3 | ~560 px | 1200 × 900 |
-  | `world-stable`, `world-paddock`, `world-tackshop` | 16:10 | 460 px | 1200 × 750 |
-  | share image (`src/assets/media/og-image.png`) | 1200 × 630 | | 1200 × 630 |
-  | App Store badge | Apple's official SVG, `public/badges/` | | |
+  | Slot | File | Kind |
+  |---|---|---|
+  | `hero` | `screen-stable-day.webp` | screen (4:3) |
+  | `alive` | `screen-horse-tack.webp` | screen |
+  | `stories` | `screen-night.webp` | screen |
+  | `price` | `screen-shop.webp` | screen |
+  | `play-feed`, `play-groom`, `play-dress`, `play-ride` | `art-apples`, `art-brush`, `art-saddle`, `art-horse` | art, on the shelf |
+  | share image, every page | `og-image.png` (`ogImage`) | 1200 × 630 |
+  | App Store badge | Apple's official SVG, `public/badges/` (when live) | |
+
+  A **screen** sits in a rounded Ink Plum frame like an iPad (not Apple's device frame);
+  **art** is a cut-out shown whole and never larger than its own pixels.
 
   A new slot is a new `media:` name in the copy plus an entry in `src/lib/media.ts`.
-- **Alt text:** the copy file says what a picture shows; decorative pictures get `alt=""`.
+- **Alt text:** in `src/lib/media.ts`, written for parents (what the picture shows).
+  `media.test.ts` checks every slot the copy names is mapped, every file exists and every
+  image has alt text.
 - `public/` is only for files that must keep their URL (badges, favicon).
-- The share image: `Base` takes an `image` prop; the follow-up imports `og-image.png` and
-  passes its `.src` (already has the base path; `Base` makes it absolute).
+- The share image: `Base` uses `og-image.png` on every page (`og:image`, `twitter:image`);
+  a page can pass another `image`.
 
 ## 8. Performance and accessibility
 
@@ -166,7 +175,7 @@ Targets: **Lighthouse ≥ 95** in every category (mobile), **WCAG 2.2 AA**.
 - Contrast (checked): Ink Plum on Cream 9.3:1, on Sky Blue 6.5:1, on Hay Gold 6.0:1; the footer is White Warm on Ink Plum 10:1 (not on Leaf Dark: 3.9:1 fails).
 - Touch targets ≥ 48 px (buttons 56 px). Visible focus ring on everything.
 - Skip link, landmarks, one `h1` per page, headings in order, `aria-labelledby` on
-  sections, the world strip is a focusable, labelled scroll region.
+  sections.
 - `prefers-reduced-motion`: all transitions and animations off (`global.css`).
 - Layout checked at 390, 1024 and 1440 px wide; no sideways scroll.
 
@@ -181,16 +190,20 @@ Targets: **Lighthouse ≥ 95** in every category (mobile), **WCAG 2.2 AA**.
   `AppStoreBadge.astro`, and add the Smart App Banner meta to `Base.astro`.
 - Sitemap from `@astrojs/sitemap` (404 left out); `robots.txt` names it.
 
-## 10. Analytics: none
+## 10. Analytics: cookieless Umami (owner, 2026-12-20)
 
-The site has **no analytics, no cookies, no third-party scripts**. The app collects no data
-(`docs/kids-and-privacy.md` in the app repo), and the site keeps the same promise.
+The site counts page views with **cookieless Umami** on our own server
+(`umami.robert-jensen.dk`, website "ponipop.com", id `e6def235-d45a-4778-9ab8-2c28af091b0d`),
+like the other 12f sites. The script tag is in `src/layouts/Base.astro`, with
+`data-domains="ponipop.com"`: it counts nothing on `12fdk.github.io` or `localhost`, so it
+starts counting by itself after the domain switch (§11).
 
-> **Open decision (owner):** keep **no analytics**, or add **cookieless Umami**
-> (`umami.robert-jensen.dk`, as on the other 12f sites) to the parent site only:
-> page views and App Store badge clicks, no cookies, no personal data, limited with
-> `data-domains` to the real domain. Umami must never be in the app itself. If Umami is
-> added, the privacy page must say so in the same change.
+- No cookies, no personal data, no other third-party scripts or fonts.
+- **Umami is never in the app**: the app collects no data (`docs/kids-and-privacy.md` in
+  the app repo).
+- `/privacy/` §2 describes it. Any change to analytics changes that page in the same PR.
+- No click events yet: the App Store badge is not a link until `APP_LIVE`. Add
+  `data-umami-event="app-store-click"` to it then.
 
 ## 11. Deploy and the domain switch
 
@@ -227,7 +240,7 @@ host ends with `.github.io`. After the domain switch (§11) it runs with no chan
 One entry point: `pnpm test` (or `make test`). It runs, in order:
 
 1. `pnpm check`: `astro check` (types in `.astro` and `.ts`).
-2. `pnpm unit`: Vitest, `src/lib/*.test.ts` (base path, i18n paths, JSON-LD).
+2. `pnpm unit`: Vitest, `src/lib/*.test.ts` (base path, Markdown links, i18n paths, JSON-LD, the copy schema, the media map).
 3. `pnpm build`: also validates the content schemas.
 4. `pnpm links`: `scripts/check-links.mjs` walks `dist/` and fails on a link or asset that
    does not exist, or that misses the base path.
