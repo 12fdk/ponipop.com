@@ -14,9 +14,9 @@ Ponipop is an iPad game for children, made by 12F ApS, [address], Denmark, CVR 4
 
 ## 1. The app
 
-**What we collect: nothing.** The app has no account, no sign-in, no free-text input and no chat. It does not ask for the camera, microphone, photos, location, contacts or notifications. It contains no ads, no analytics, no crash-reporting tools and no tracking tools from us or from anyone else. It uses no advertising identifier and does not track your child across apps or websites.
+**What we collect: nothing.** The app has no account, no sign-in and no chat. It does not ask for the camera, microphone, photos, location, contacts or notifications. It contains no ads, no analytics, no crash-reporting tools and no tracking tools from us or from anyone else. It uses no advertising identifier and does not track your child across apps or websites.
 
-**Your child's play world** (the horses, items, where things stand, pretend coins) is saved only on the iPad. We cannot see it. If you delete the app, it is gone. You can also reset it in the parent area.
+**Your child's play world** (the horses, items, where things stand, pretend coins, and the names your child gives the animals) is saved only on the iPad and in your own device backup. We cannot see it. If you delete the app, it is gone. You can also reset it in the parent area.
 
 **Purchases** are handled by Apple through the App Store. We do not receive your name, payment details or Apple ID. We only learn, through Apple, that a pack was bought, so that the app can unlock it.
 

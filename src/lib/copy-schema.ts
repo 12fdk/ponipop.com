@@ -13,6 +13,8 @@ const meta = z.object({
 });
 const card = z.object({ title: z.string(), text: z.string(), media: z.string().optional() });
 const feature = z.object({ title: z.string(), lead: z.string(), body: z.string(), media: z.string() });
+const place = z.object({ title: z.string(), text: z.string(), media: z.string() });
+const factRow = z.object({ label: z.string(), value: z.string() });
 
 export const copySchema = z.object({
   nav: z.object({ play: z.string(), parents: z.string(), support: z.string(), skip: z.string() }),
@@ -24,9 +26,16 @@ export const copySchema = z.object({
     hero: z.object({ title: z.string(), lead: z.string(), tags: z.array(z.string()).max(4), parentsLink: z.string(), media: z.string() }),
     play: z.object({ title: z.string(), lead: z.string(), items: z.array(card).min(1) }),
     alive: feature,
+    places: z.object({ title: z.string(), lead: z.string(), items: z.array(place).min(1) }),
+    girls: z.object({ title: z.string(), lead: z.string(), body: z.string(), media: z.array(z.string()).min(1) }),
+    creator: feature,
+    barn: feature,
     stories: feature,
     parents: z.object({ title: z.string(), lead: z.string(), promises: z.array(card).min(1), more: z.string() }),
     price: z.object({ title: z.string(), lead: z.string(), media: z.string(), tiers: z.array(card).min(1) }),
+    facts: z.object({ title: z.string(), rows: z.array(factRow).min(1) }),
+    /** The home FAQ: the first `count` items of the shared faq.items, with a link to /support/. */
+    faq: z.object({ title: z.string(), count: z.number().int().min(1), more: z.string() }),
   }),
   /** The FAQ: all of it on /support, the first `parents` items on /parents (docs/content.md §7). */
   faq: z.object({

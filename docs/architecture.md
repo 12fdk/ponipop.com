@@ -41,7 +41,7 @@ src/
   layouts/Base.astro       <head> (meta, OG, canonical, JSON-LD), header, main, footer
   components/              HomePage, ContentPage, SiteHeader, SiteFooter, MediaSlot,
                            StickerButton, AppStoreBadge
-  components/sections/     Hero, Play, Feature, Parents, Price, Faq
+  components/sections/     Hero, Play, Feature, Places, Girls, Facts, Parents, Price, Faq
   lib/                     url.ts, i18n.ts, copy.ts, app.ts, seo.ts (+ *.test.ts)
   pages/                   index, parents/, privacy/, support/, 404, robots.txt.ts
 scripts/check-links.mjs    link check of dist/
@@ -70,10 +70,15 @@ Home page sections, in the order of `docs/content.md` §3 (each a component in
 | Hero | `Hero` | What Ponipop is in one look: headline, three tags, App Store badge, link to /parents, the big picture |
 | What your child does | `Play` | Four play tiles (feed, groom, dress, ride) standing on a wooden shelf |
 | The horse is alive | `Feature` | Picture + text |
+| Five places to explore | `Places` | A Sky Blue band with Hills edges: five buildings (stable, yard, barn, paddock, meadow) in one row on the hill; a scroll-snap strip on phones |
+| Four girls to play | `Girls` | The four girls (Ida, Mila, Noor, Zoe) on one ground line, slightly overlapping, next to the text |
+| A horse of their own | `Feature` (`flip`) | The horse creator: picture + text |
+| A barn full of animals | `Feature` | The barn life: picture + text |
 | Your own stories | `Feature` (`flip night`) | Picture + text on a Lavender evening band |
-| A growing horse world | — | Left out until places ship (owner, 2026-12-20). The `World` strip of #1 is in git history (commit 49d8d7d) |
 | Made for parents to trust | `Parents` | The promises, calm Ink Plum on Cream, link to /parents |
 | Price, plainly | `Price` | Free, play coins, packs for parents (no prices yet), the shop screenshot; App Store badge |
+| Ponipop at a glance | `Facts` | A plain table of facts (device, ages, reading, internet, ads, data, price, made by, release) |
+| Quick answers | `Faq` + link | The first five FAQ items, then a link to /support |
 
 The FAQ (`Faq`, `docs/content.md` §7) is on `/support/` with FAQPage JSON-LD
 (`<ContentPage faq />`).

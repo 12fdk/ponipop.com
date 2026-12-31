@@ -1,0 +1,80 @@
+---
+/** The five places of the free game, standing on a green hill under a sky band (docs/content.md §3.5, #38). */
+import type { CollectionEntry } from "astro:content";
+import MediaSlot from "../MediaSlot.astro";
+import Hills from "../Hills.astro";
+interface Props {
+  data: CollectionEntry<"copy">["data"]["home"]["places"];
+}
+const { data } = Astro.props;
+---
+
+<section class="places" aria-labelledby="places-title">
+  <!-- The cream section above ends in a sky-blue hill. -->
+  <Hills fill="var(--sky-blue)" class="edge-top" />
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="places-title">{data.title}</h2>
+      <p class="lead">{data.lead}</p>
+    </div>
+    <!-- Five buildings in one row on the hill. Phones: a scroll-snap strip, the next one peeking in. -->
+    <ul class="items" tabindex="0" role="list" aria-label={data.title}>
+      {
+        data.items.map((item) => (
+          <li>
+            <MediaSlot slot={item.media} ratio="auto" />
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <!-- The band ends in a meadow, like the hero does. -->
+  <Hills fill="var(--meadow-green)" class="edge-bottom" />
+</section>
+
+<style>
+  .places {
+    position: relative;
+    margin-top: var(--space-6);
+    padding-block: var(--space-5) var(--space-6);
+    background: var(--sky-blue);
+    color: var(--ink-plum);
+  }
+  /* The sky band rises out of the cream section above and ends in the meadow below. */
+  .places :global(.edge-top) { position: absolute; inset: auto 0 calc(100% - 1px); }
+  .places :global(.edge-bottom) { position: absolute; inset: auto 0 -1px; }
+  .intro { position: relative; z-index: 1; margin-bottom: var(--space-4); }
+  .items {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-3);
+    align-items: end;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .items li { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); }
+  .items :global(.media) { width: 100%; }
+  .items :global(img) { margin-inline: auto; }
+  h3 { margin: var(--space-1) 0 0; text-align: center; }
+  .items p { margin: 0; font-size: var(--step--1); text-align: center; max-width: none; }
+  /* Phones: one building per swipe, the next peeking in. */
+  @media (max-width: 899.98px) {
+    .items {
+      display: flex;
+      gap: var(--space-3);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: var(--space-2);
+    }
+    .items li {
+      flex: none;
+      width: min(62vw, 260px);
+      scroll-snap-align: center;
+    }
+  }
+</style>
