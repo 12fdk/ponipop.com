@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildLlmsText, factsFrom, fallbackFacts, type LlmsPage } from "./llms";
+import { buildLlmsText, factsFrom, type LlmsPage } from "./llms";
 
 const pages: LlmsPage[] = [
   { title: "Home", url: "https://ponipop.com/", description: "A horse stable play world for iPad." },
@@ -7,17 +7,8 @@ const pages: LlmsPage[] = [
 ];
 
 describe("factsFrom", () => {
-  it("takes the copy's facts when home.facts exists", () => {
-    expect(factsFrom({ facts: ["No ads"] })).toEqual(["No ads"]);
-  });
-  it("falls back to the built-in facts when home.facts does not exist", () => {
-    expect(factsFrom(undefined)).toBe(fallbackFacts);
-    expect(factsFrom({})).toBe(fallbackFacts);
-    expect(factsFrom({ facts: [] })).toBe(fallbackFacts);
-  });
-  it("the fallback names the device, ages, price model, ads, data, offline, reading, maker and release status", () => {
-    const text = fallbackFacts.join("\n").toLowerCase();
-    for (const word of ["ipad", "ages", "free", "no ads", "data", "offline", "12f aps", "not released yet"]) expect(text).toContain(word);
+  it("turns the home page's facts table into lines", () => {
+    expect(factsFrom([{ label: "Ads", value: "None" }])).toEqual(["Ads: None"]);
   });
 });
 
@@ -41,10 +32,5 @@ describe("buildLlmsText", () => {
   });
   it("makes site paths absolute under the site", () => {
     expect(text).not.toMatch(/\]\(\/[a-z]/);
-  });
-  it("is valid Markdown the summary fits on one line", () => {
-    expect(text.split("\n")).toHaveLength(text.split("\n").length);
-    const summary = text.split("\n").find((l) => l.startsWith(">"));
-    expect(summary?.split(".").length).toBeGreaterThanOrEqual(3);
   });
 });

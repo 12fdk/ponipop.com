@@ -67,13 +67,15 @@ website copy that the plan links to.
 | Every touch gives motion and a soft sound; no failure sounds | true | audio §1 |
 | Characters make happy non-word sounds; no words to translate | planned (recorded voices) | audio §5 |
 | No spoken words anywhere in the game, not even at the parental gate (it shows a grown-up picture sign and a hold-to-open button) | decided (owner, 2026-12-20; app PR #64) | kids-and-privacy §3.3, audio §1 |
-| Four girls, one of them uses a wheelchair as a normal part of the cast | planned (2 girls in the test app) | characters §3 |
+| Four girls, one of them uses a wheelchair as a normal part of the cast | true in the app | characters §3 |
 | A horse is never sad, sick, thin or dirty because of the child | true (rule) | game-design §5 |
 | Pretend coins from caring for the horse; buy new things in a play shop | true (coin jar refill by care, play shop prototype) | business §3, test-app #7 |
 | Coins are never sold for real money | decided | business §3.4 |
-| More places: stable yard, paddock, riding arena, tack shop, family house | planned for first release; **not shown on the site** (owner, 2026-12-20) | world §4 |
-| Later places: vet clinic, meadow and pond, horse show | planned, later | world §4 |
-| Horse creator and girl wardrobe | planned | characters §6 |
+| Pack places: riding arena, tack shop, family house | packs for release 1; **not shown on the site** until they ship (owner, 2026-12-20) | world §4 |
+| Later places: vet clinic, horse show | planned, later | world §4 |
+| Horse creator and girl wardrobe | true in the app | characters §6 |
+| Animal names the child can change | true in the app | characters §6 |
+| Free places: stable, yard, barn, paddock, meadow | true in the app | business §2 |
 | Hand-painted storybook look | true (style), art still in progress | DESIGN §1 |
 
 ### 1.2 Safety and money
@@ -130,10 +132,13 @@ English only for now (owner, 2026-12-20); Danish maybe later.
 
 ## 3. Home page
 
-One page, seven sections. Each section has: goal, headline, sub-line, body,
-media, CTA. The main CTA everywhere is the App Store badge. Before launch
-it is a "Coming soon to the App Store" sticker that is not a link
-**(owner: a pre-order page in App Store Connect could replace it)**.
+One page, sections in order: Hero, Play, the horse is alive, Five places,
+Four girls, A horse of their own, A barn full of animals, Your own stories,
+Made for parents to trust, Price plainly, At a glance, Quick answers (FAQ).
+Each section has: goal, headline, sub-line, body, media, CTA. The main CTA
+everywhere is the App Store badge. Before launch it is a "Coming soon to the
+App Store" sticker that is not a link **(owner: a pre-order page in App
+Store Connect could replace it)**.
 
 ### 3.1 Hero
 
@@ -198,25 +203,66 @@ it is a "Coming soon to the App Store" sticker that is not a link
   with the lantern in her hand.
 - **CTA:** none.
 
-### 3.5 A growing horse world (planned) — LEFT OUT
+### 3.5 Five places to explore (issue #38)
 
-**Not on the site** (owner, 2026-12-20): no planned places until they ship.
-The text below is kept for later.
+- **Goal:** show the whole free world, not just the stable.
+- **Headline:** "Five places to explore."
+- **Sub-line:** "Walk from one to the next, or tap a building in the little
+  city. All five are part of the free game."
+- **Body:** five buildings in one row on the green hill, bottom-aligned, no
+  cards, no border, no box, no shadow. Each one a picture and one line:
+  1. **Stable** — "Three stalls, a wall of saddles and a hay loft to climb up to."
+  2. **Yard** — "A muddy horse, a hose and a lot of foam."
+  3. **Barn** — "Milk the cow, gather the eggs, clip a sheep."
+  4. **Paddock** — "Let the horses loose and watch them roll in the grass."
+  5. **Meadow** — "Pick flowers, have a picnic and meet the ducks."
+- **Media:** the five place cut-outs (`place-stable`, `place-yard`,
+  `place-barn`, `place-paddock`, `place-meadow`), ratio "auto".
+- **Look:** a full-width Sky Blue band that ends in a meadow, with Hills
+  edges top and bottom like the hero. From 900 px: five columns in one row.
+  Below 900 px: a horizontal scroll-snap strip, each item about 62 vw wide
+  (max 260 px), the next one peeking in. Text on the green is Ink Plum.
+- **CTA:** none (keep scrolling).
 
-- **Goal:** show where the game is going without promising dates.
-- **Headline:** "The stable is just the start."
-- **Sub-line:** "More places to visit are on the way."
-- **Body:** "Today there is the stable. Next come the stable yard, the
-  paddock, the riding arena, the tack shop and the family house. Later: a
-  vet, a meadow with a pond, and a horse show where every horse gets a
-  rosette." Mark each place with a small "coming" sticker until it ships.
-  **(owner: confirm the list and order; update this section at each
-  release.)**
-- **Media:** the hand-painted valley map (world §1) once painted; until
-  then a row of place sketches, or leave this section out.
+### 3.6 Four girls to play (issue #38)
+
+- **Goal:** the cast, and that Zoe's wheelchair is normal.
+- **Headline:** "Four girls to play."
+- **Sub-line:** "Ida, Mila, Noor and Zoe all ride, groom, feed and dress up.
+  Your child can switch between them at any time."
+- **Body:** "Zoe uses a wheelchair, and she can do and reach everything the
+  others can."
+- **Media:** the four girl cut-outs (`girl-ida`, `girl-mila`, `girl-noor`,
+  `girl-zoe`), standing on one shared ground line, slightly overlapping,
+  sizes from their own aspect ratios; heights relative to each other: Ida
+  100%, Zoe 97%, Noor 94%, Mila 89%. No cards. All four fit at 390 px wide
+  without sideways scroll. Text left, girls right (above the text on phones).
 - **CTA:** none.
 
-### 3.6 Made for parents to trust
+### 3.7 A horse of their own (issue #38)
+
+- **Goal:** the horse creator: no reading, no wrong choice.
+- **Headline:** "A horse of their own."
+- **Sub-line:** "Horse or pony, coat, markings, mane, eyes and a name."
+- **Body:** "Your child picks from pictures, so there is nothing to read. A
+  name can come from a list, a roll of the dice or the keyboard, and it stays
+  on the iPad. No choice is wrong, and everything can be changed later."
+- **Media:** the `creator` scene (the paddock picture).
+- **CTA:** none.
+
+### 3.8 A barn full of animals (issue #38)
+
+- **Goal:** the barn life, safe and gentle.
+- **Headline:** "A barn full of animals."
+- **Sub-line:** "A cow and her calf, hens and chicks, sheep, pigs and a goat
+  that borrows hats."
+- **Body:** "Your child can milk the cow, hatch an egg, clip a sheep and fill
+  the mud bath for the pigs. The animals are never ill, hurt or hungry, and
+  nothing goes wrong if nobody comes."
+- **Media:** the `barn` scene.
+- **CTA:** none.
+
+### 3.9 Made for parents to trust
 
 - **Goal:** the parent's "is it safe?" answered in one glance; send them to
   /parents for detail.
@@ -235,22 +281,42 @@ The text below is kept for later.
   Cream.
 - **CTA:** "Read the details for parents →" (/parents).
 
-### 3.7 Price, plainly
+### 3.10 Price, plainly
 
 - **Goal:** remove the fear of hidden costs.
 - **Headline:** "Free to play. Fair to grow."
-- **Sub-line:** "A complete stable for free. Extra places and item packs are
-  one-time buys, for grown-ups only."
-- **Body:** "The free game has a stable, a horse, a girl and everything
-  needed to care for the horse. In play, your child earns pretend coins
-  by caring for the horse and spends them in a play shop. Coins are never
-  sold for real money. Extra places and item packs are one-time purchases
-  that you choose in the parent area. No subscription. Family Sharing is
-  on."
+- **Sub-line:** "Five places to start with, all free. Extra places and item
+  packs are one-time buys, for grown-ups only."
+- **Body:** "Five places, all four girls, a horse of your child's own and
+  every item needed to care for the horses. In play, your child earns pretend
+  coins by caring for the horse and spends them in a play shop. Coins are
+  never sold for real money. Extra places and item packs are one-time
+  purchases that you choose in the parent area. No subscription. Family
+  Sharing is on."
 - **Media:** the play shop basket with coin pictures (no numbers). Beside
   each step a small cut-out from the app: the horse (free), the play coin,
   a box (item packs). One term for paid content: "item packs" (business §2).
 - **CTA:** App Store badge (or "Coming soon").
+
+### 3.11 Ponipop at a glance (issue #38)
+
+- **Goal:** the facts in one table, for parents who want the short answer.
+- **Headline:** "Ponipop at a glance"
+- **Body:** a real table, at most 760 px wide, rows separated by a step in
+  background tone (White Warm and transparent), no lines: What it is · Device
+  · Ages (6–10) · Reading · Internet · Ads · Data · Price · Made by · Release.
+- **CTA:** none.
+
+### 3.12 Quick answers (issue #38)
+
+- **Goal:** the first five FAQ questions on the home page, then a link to
+  /support.
+- **Headline:** "Quick answers"
+- **Body:** the first `home.faq.count` (5) items of the shared FAQ (§7):
+  What is Ponipop? · What age is it for? · Is it free? · Are there ads? ·
+  Does it work without internet? Then a plain link "All questions and
+  answers" to /support.
+- **CTA:** "All questions and answers" (/support).
 
 ## 4. /parents: for parents
 
@@ -569,8 +635,8 @@ then.
 The questions that were open, with the owner's answers. The site copy in
 `src/content/` follows them.
 
-1. **Free places:** several places will be free, but none are built yet.
-   The site says so and lists none.
+1. **Free places:** five places are free in the app: the stable, the yard, the barn, the
+   paddock and the meadow. The site names them (issue #38).
 2. **Website privacy:** cookieless Umami on the site (never in the app);
    `/privacy/` §2 describes it.
 3. **Sign-up:** none (no email form, no pre-order page).

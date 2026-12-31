@@ -16,6 +16,7 @@ export const GET: APIRoute = async ({ site }) => {
     const entry = await getEntry("pages", `en/${slug}`);
     if (entry) pages.push({ title: entry.data.title, url: new URL(`/${slug}/`, base).href, description: entry.data.description });
   }
+  pages.push({ title: "Guides for parents", url: new URL("/guides/", base).href, description: "All guides for parents who are choosing iPad games." });
   const guides = await getCollection("guides", ({ id }) => id.startsWith("en/"));
   for (const g of guides) {
     pages.push({ title: g.data.title, url: new URL(`/guides/${g.id.split("/").pop()}/`, base).href, description: g.data.description });

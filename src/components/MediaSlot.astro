@@ -27,11 +27,11 @@ const artWidths = m && m.kind === "art" ? [...new Set([Math.min(m.src.width, 260
 {
   m?.kind === "screen" ? (
     <figure class:list={["media", "screen", cls]} data-slot={slot}>
-      <Image src={m.src} alt={m.alt} widths={widths.filter((w) => w <= m.src.width)} sizes={sizes} format="webp" quality={72} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} />
+      <Image src={m.src} alt={m.alt} widths={widths.filter((w) => w <= m.src.width)} sizes={sizes} format="webp" quality={72} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} />
     </figure>
   ) : m?.kind === "scene" ? (
     <figure class:list={["media", "scene", cls]} data-slot={slot}>
-      <Image src={m.src} alt={m.alt} widths={widths.filter((w) => w <= m.src.width)} sizes={sizes} format="webp" quality={72} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} />
+      <Image src={m.src} alt={m.alt} widths={widths.filter((w) => w <= m.src.width)} sizes={sizes} format="webp" quality={72} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} />
     </figure>
   ) : m?.kind === "art" ? (
     <figure class:list={["media", "art", cls]} style={`aspect-ratio: ${ratio}`} data-slot={slot}>

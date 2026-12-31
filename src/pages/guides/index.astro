@@ -8,10 +8,13 @@ const guides = (await getCollection("guides", ({ id }) => id.startsWith("en/")))
   .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
 ---
 
-<Base title="Guides for parents of young horse lovers" description="Short, honest guides for parents choosing iPad games: horse games, ads, and offline play. What to check, and where to look." breadcrumb={[{ name: "Home", url: localeUrl("en", "/") }, { name: "Guides", url: localeUrl("en", "/guides/") }]}>
+<Base title="Guides for parents of young horse lovers" description="Short guides for parents who choose iPad games: horse games, games without ads, and games that work offline. What to check and where." breadcrumb={[{ name: "Home", url: localeUrl("en", "/") }, { name: "Guides", url: localeUrl("en", "/guides/") }]}>
   <article class="wrap page">
-    <h1>Guides for parents</h1>
-    <p class="lead">Short, honest guides for the questions parents ask before they download a game.</p>
+    <header class="head">
+      <h1>Guides for parents</h1>
+      <MediaSlot slot="page-guides" ratio="1/1" eager class="dog" />
+    </header>
+    <p class="lead">Short answers to what parents ask before they download a game.</p>
     <ul class="list">
       {guides.map((g) => (
         <li>
@@ -20,7 +23,6 @@ const guides = (await getCollection("guides", ({ id }) => id.startsWith("en/")))
         </li>
       ))}
     </ul>
-    <MediaSlot slot="page-guides" ratio="1/1" class="dog" />
   </article>
 </Base>
 
@@ -28,8 +30,11 @@ const guides = (await getCollection("guides", ({ id }) => id.startsWith("en/")))
   .page { padding-top: var(--space-5); max-width: 760px; }
   .lead { margin-bottom: var(--space-4); }
   .list { margin: 0; padding: 0; list-style: none; }
-  .list li { padding-block: var(--space-2); border-bottom: 2px solid var(--line); }
-  .list h2 { font-size: var(--step-1); margin: 0 0 0.3rem; }
+  .list li { padding-block: var(--space-2); }
+  .list h2 { font-size: var(--step-2); margin: 0 0 0.3rem; }
   .list p { margin: 0; }
-  .dog { max-width: 220px; margin-top: var(--space-4); }
+  /* The same page head as /parents and /about (ContentPage). */
+  .head { display: flex; align-items: end; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); padding-bottom: var(--space-2); border-bottom: var(--outline) solid var(--line); }
+  .head h1 { margin-bottom: 0; }
+  .head :global(.dog) { flex: none; width: auto; height: clamp(90px, 16vw, 140px); }
 </style>

@@ -1,0 +1,52 @@
+---
+/** Ponipop at a glance: a plain table of facts, for parents who want the short answer (docs/content.md §1, #38). */
+import type { CollectionEntry } from "astro:content";
+interface Props {
+  data: CollectionEntry<"copy">["data"]["home"]["facts"];
+}
+const { data } = Astro.props;
+---
+
+<section class="facts" aria-labelledby="facts-title">
+  <div class="wrap">
+    <h2 id="facts-title">{data.title}</h2>
+    <table>
+      <tbody>
+        {
+          data.rows.map((row) => (
+            <tr>
+              <th scope="row">{row.label}</th>
+              <td>{row.value}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .facts { margin-top: var(--space-6); }
+  .facts .wrap { max-width: 760px; }
+  table {
+    width: 100%;
+    margin: var(--space-3) 0 0;
+    border-collapse: collapse;
+  }
+  /* Rows step between White Warm and the page, no lines (DESIGN.md §2: soft, not a spreadsheet). */
+  tr:nth-child(odd) { background: var(--white-warm); }
+  th,
+  td {
+    padding: var(--space-1) var(--space-2);
+    text-align: left;
+    vertical-align: top;
+  }
+  th { font-weight: 600; white-space: nowrap; }
+  td { overflow-wrap: anywhere; }
+  /* Phones: label above value, so nothing needs a sideways scroll. */
+  @media (max-width: 599.98px) {
+    th, td { display: block; width: 100%; }
+    th { padding-bottom: 0; }
+    td { padding-top: 0.1rem; }
+  }
+</style>

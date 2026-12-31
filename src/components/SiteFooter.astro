@@ -44,4 +44,10 @@ const { locale, footer } = Astro.props;
   ul { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: 0 0 var(--space-2); padding: 0; list-style: none; }
   a { display: inline-block; padding-block: 0.5rem; font-weight: 500; }
   p { margin: 0; opacity: 0.9; }
+  /* Wide screens: logo and promise on the left, links on the right, on one line each. */
+  @media (min-width: 900px) {
+    .site-footer > .wrap { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--space-1) var(--space-4); }
+    ul { margin: 0; }
+    .site-footer p:last-child { text-align: right; }
+  }
 </style>

@@ -7,6 +7,8 @@ import { defaultLocale, localeTag, type Locale } from "../lib/i18n";
 import { getCopy } from "../lib/copy";
 import { url } from "../lib/url";
 import { ogImage as defaultOg } from "../lib/media";
+// Preloaded, so the text does not shift when the font arrives late (CLS).
+import fontUrl from "@fontsource-variable/fredoka/files/fredoka-latin-wght-normal.woff2?url";
 import { jsonLdString, pageGraph } from "../lib/seo";
 
 interface Props {
@@ -61,6 +63,7 @@ const graph = pageGraph({
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     {!noindex && <meta name="robots" content="index, follow, max-image-preview:large" />}
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href={url("/favicon.ico")} sizes="48x48" />
     <link rel="icon" href={url("/favicon-32.png")} type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href={url("/apple-touch-icon.png")} />

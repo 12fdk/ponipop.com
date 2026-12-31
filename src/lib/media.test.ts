@@ -8,11 +8,16 @@ const pagesDir = new URL("../content/pages/en/", import.meta.url);
 const pages = readdirSync(pagesDir).map((f) => parse(readFileSync(new URL(f, pagesDir), "utf8").split(/^---$/m)[1]));
 const source = readFileSync(new URL("./media.ts", import.meta.url), "utf8");
 
-/** Every `media:` value anywhere in the copy. */
+/** Every `media:` value anywhere in the copy: a slot name or a list of slot names. */
 function slots(node: unknown): string[] {
   if (Array.isArray(node)) return node.flatMap(slots);
   if (node && typeof node === "object")
-    return Object.entries(node).flatMap(([k, v]) => (k === "media" && typeof v === "string" ? [v] : slots(v)));
+    return Object.entries(node).flatMap(([k, v]) => {
+      if (k !== "media") return slots(v);
+      if (typeof v === "string") return [v];
+      if (Array.isArray(v)) return v.filter((s): s is string => typeof s === "string");
+      return [];
+    });
   return [];
 }
 

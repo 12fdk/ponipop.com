@@ -1,6 +1,6 @@
 ---
 title: Help and FAQ · Ponipop
-description: Answers about age, ads, purchases, coins and offline play, and how to reach us.
+description: Answers about Ponipop for parents, on age, ads, purchases, coins and offline play. How to restore a pack, start over and email us.
 heading: Help and questions
 media: page-support
 contact:

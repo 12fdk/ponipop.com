@@ -69,7 +69,7 @@ describe("websiteNode", () => {
 
 describe("appNode", () => {
   it("is a game for children 6–10 with the safety features", () => {
-    const app = appNode({ url: "https://ponipop.com/", inLanguage: "en" });
+    const app = appNode({ inLanguage: "en" });
     expect(app["@type"]).toEqual(["MobileApplication", "VideoGame"]);
     expect(app["@id"]).toBe("https://ponipop.com/#app");
     expect(app.description).toBe(APP_DESCRIPTION);
@@ -82,14 +82,26 @@ describe("appNode", () => {
   });
   it("has no download or install URL while the app is not live", () => {
     expect(APP_LIVE).toBe(false);
-    const app = appNode({ url: "https://ponipop.com/", inLanguage: "en" });
+    const app = appNode({ inLanguage: "en" });
     expect(app).not.toHaveProperty("downloadUrl");
     expect(app).not.toHaveProperty("installUrl");
   });
   it("links the App Store once live", () => {
-    const app = appNode({ url: "https://ponipop.com/", inLanguage: "en", live: true });
+    const app = appNode({ inLanguage: "en", live: true });
     expect(app.downloadUrl).toBe("https://apps.apple.com/app/id6849658986");
     expect(app.installUrl).toBe(app.downloadUrl);
+  });
+});
+
+describe("the app and breadcrumbs", () => {
+  it("keeps one app url on every page and offers the free download", () => {
+    const app = appNode({ inLanguage: "en" });
+    expect(app.url).toBe("https://ponipop.com/");
+    expect(app.offers).toEqual({ "@type": "Offer", price: "0", priceCurrency: "USD" });
+  });
+  it("writes absolute breadcrumb URLs", () => {
+    const g = pageGraph({ ...page, breadcrumb: [{ name: "Home", url: "/" }, { name: "Guides", url: "/guides/" }] });
+    expect(JSON.stringify(g)).toContain('"item":"https://ponipop.com/guides/"');
   });
 });
 
@@ -124,7 +136,7 @@ describe("pageGraph", () => {
     expect(webpage?.["@id"]).toBe("https://example.test/parents/#webpage");
     expect(webpage?.isPartOf).toEqual({ "@id": "https://ponipop.com/#website" });
     expect(webpage?.about).toEqual({ "@id": "https://ponipop.com/#app" });
-    expect(webpage?.primaryImageOfPage).toBe("https://ponipop.com/og-image.png");
+    expect(webpage?.primaryImageOfPage).toEqual({ "@type": "ImageObject", url: "https://ponipop.com/og-image.png" });
   });
 
   it("makes a FAQ page a WebPage and FAQPage with the questions", () => {
@@ -175,7 +187,7 @@ describe("pageGraph", () => {
     expect(article?.datePublished).toBe("2026-12-31");
     expect(article?.dateModified).toBe("2026-12-31");
     expect(article?.author).toEqual({ "@id": "https://ponipop.com/#organization" });
-    expect(article?.mainEntityOfPage).toBe("https://example.test/parents/#webpage");
+    expect(article?.mainEntityOfPage).toEqual({ "@id": "https://example.test/parents/#webpage" });
     const webpage = guide["@graph"].find((n) => (n["@type"] as string[]).includes("WebPage"));
     expect(webpage?.dateModified).toBe("2026-12-31");
     const { refs } = ids(guide);

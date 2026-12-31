@@ -3,7 +3,6 @@
 import { getEntry } from "astro:content";
 import Base from "../layouts/Base.astro";
 import MediaSlot from "./MediaSlot.astro";
-import { media } from "../lib/media";
 import type { Locale } from "../lib/i18n";
 import { localeUrl } from "../lib/i18n";
 import { linksWithBase } from "../lib/url";
@@ -16,7 +15,6 @@ const { locale, slug } = Astro.props;
 const entry = await getEntry("guides", `${locale}/${slug}`);
 if (!entry) throw new Error(`Missing guide: src/content/guides/${locale}/${slug}.md`);
 const html = linksWithBase(entry.rendered?.html ?? "", import.meta.env.BASE_URL);
-const art = media[entry.data.media];
 const related = (await Promise.all(entry.data.related.map((s) => getEntry("guides", `${locale}/${s}`)))).filter((r): r is NonNullable<typeof r> => Boolean(r));
 const updated = entry.data.updated;
 const updatedLine = updated
@@ -50,18 +48,13 @@ const trail = [
   </nav>
   <article class="wrap page">
     <header class="head">
-      <div>
-        <h1>{entry.data.heading}</h1>
-        <p class="answer">{entry.data.answer}</p>
-      </div>
-      {art && <MediaSlot slot={entry.data.media} ratio={`${art.src.width}/${art.src.height}`} class="head-art" />}
+      <h1>{entry.data.heading}</h1>
+      <p class="answer">{entry.data.answer}</p>
     </header>
+    <MediaSlot slot={entry.data.media} eager sizes="(min-width: 760px) 700px, 100vw" class="picture" />
     <Fragment set:html={html} />
     <footer class="tail">
-      <p>
-        Ponipop is made by 12F ApS in Denmark, and it is coming soon to the App Store. The
-        <a href={localeUrl(locale, "/parents/")}>page for parents</a> explains what is in the game.
-      </p>
+      <p>The <a href={localeUrl(locale, "/parents/")}>page for parents</a> explains what is in Ponipop, what it costs and how it handles privacy.</p>
       <h2>Sources</h2>
       <ul>
         {entry.data.sources.map((s) => (
@@ -87,27 +80,18 @@ const trail = [
 <style>
   .page { padding-top: var(--space-4); max-width: 760px; }
   /* Breadcrumb: Home > Guides > this, small and quiet above the title. */
-  .crumbs { padding-top: var(--space-3); }
+  .crumbs { max-width: 760px; padding-top: var(--space-3); }
   .crumbs ol { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; margin: 0; padding: 0; list-style: none; font-size: var(--step--1); }
   .crumbs li:not(:last-child)::after { content: "›"; margin-left: 0.6rem; opacity: 0.6; }
-  /* Heading beside a picture; the answer in larger type, first. */
-  .head {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: var(--space-3);
-    padding-bottom: var(--space-2);
-    margin-bottom: var(--space-4);
-    border-bottom: var(--outline) solid var(--line);
-    max-width: var(--measure);
-  }
   .head h1 { margin-bottom: var(--space-2); }
-  .head :global(.head-art) { flex: none; width: auto; height: clamp(110px, 22vw, 180px); }
+  .page :global(.picture) { max-width: var(--measure); margin-block: var(--space-3) var(--space-4); }
   .answer { font-size: var(--step-1); line-height: 1.45; }
   .page :global(h2) { font-size: var(--step-2); margin-top: var(--space-4); }
   .page :global(li) { margin-bottom: 0.4rem; }
   .page :global(table) { border-collapse: collapse; max-width: 100%; }
-  .page :global(th), .page :global(td) { padding: 0.5rem 0.75rem; text-align: left; border-bottom: 2px solid var(--line); }
+  .page :global(th), .page :global(td) { padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+  .page :global(tr:nth-child(odd) td) { background: var(--white-warm); }
+  @media (max-width: 599.98px) { .page :global(table) { font-size: var(--step--1); } .page :global(th), .page :global(td) { padding: 0.4rem; } }
   .tail { margin-top: var(--space-5); padding-top: var(--space-3); border-top: var(--outline) solid var(--line); }
   .tail h2 { margin-top: var(--space-3); }
   .updated { font-size: var(--step--1); opacity: 0.85; }
