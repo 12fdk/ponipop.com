@@ -63,6 +63,23 @@ gate (`tools/check_alpha.py`).
 The props are small (the app draws them small). Do not show them larger than
 their size, or they look soft.
 
+## Placeholder scenes and new cut-outs (2026-12-31, app commit `3c028e9`)
+
+**Placeholders (#41): composed, not screenshots.** `scripts/placeholder-scenes.py` puts the app's
+own plates, fixtures and cut-outs together (1600×1200). The site shows them without the iPad
+bezel (`kind: "scene"`). Replace each one with a real screenshot, `kind: "screen"`.
+
+| File | Shows | Slots | Replace with |
+|---|---|---|---|
+| `scene-paddock.webp` | Horse, pony and Zoe in the paddock | `creator` | the horse creator screen |
+| `scene-barn.webp` | Cow, calf, goat, hen, chicks and Mila | `barn`, `guide-no-ads` | the barn in play |
+| `scene-meadow.webp` | Noor and the pony by the duck pond | `guide-offline` | the meadow in play |
+| `scene-yard.webp` | Ida, Mila and the pony at the wash place | `guide-horse-games` | washing a horse |
+
+Cut-outs copied from the app's `Placeholders/`, trimmed: `art-place-*` (`city_*.png`, the
+buildings of the city), `art-noor`, `art-zoe`, `art-ida`, `art-mila`, `art-pony`, `art-dog`,
+`art-goat`, `art-hen`. The owner has not approved the final look of the places and of Zoe yet.
+
 ## Open Graph image
 
 | File | Shows | Source | Size |
