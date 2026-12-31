@@ -2,11 +2,11 @@
 
 Landing page for [Ponipop](https://github.com/12fdk/ponipop), an iPad horse play world for children aged 6–10. Built with Astro, hosted on GitHub Pages.
 
-Temporary URL: https://12fdk.github.io/ponipop.com/
+Live: https://ponipop.com/
 
 ```
 pnpm install
-pnpm dev      # http://localhost:4321/ponipop.com/
+pnpm dev      # http://localhost:4321/
 pnpm test     # type check, unit tests, build, link check
 ```
 

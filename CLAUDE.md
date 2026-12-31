@@ -29,23 +29,21 @@ look at it with a parent.
   until `APP_LIVE` in `src/lib/app.ts` is true.
 - **`/privacy/` and `/support/` never move:** App Store Connect will point at them.
 - Every internal link goes through `url()` / `localeUrl()` (`src/lib/`), never a
-  hard-coded `/path`: the site runs under `/ponipop.com/` until the domain is live.
+  hard-coded `/path`, so the site also builds under a base path.
 - Copy goes in `src/content/`, never in components. Logic goes in `src/lib/` with tests.
 
 ## Commands
 
 ```
 pnpm install
-pnpm dev       # local dev server: http://localhost:4321/ponipop.com/
+pnpm dev       # local dev server: http://localhost:4321/
 pnpm preview   # serve the built dist/
 pnpm test      # astro check + vitest + build + link check (= make test); run before a PR and before merge
 ```
 
 ## Hosting
 
-GitHub Pages via `.github/workflows/deploy.yml` on push to `main`. Now at
-https://12fdk.github.io/ponipop.com/. Moving to ponipop.com is one line in
-`site.config.mjs` plus a `public/CNAME`: steps in `docs/architecture.md` §11.
-IndexNow (`.github/workflows/indexnow.yml`) skips until then.
+GitHub Pages via `.github/workflows/deploy.yml` on push to `main`, at **https://ponipop.com/**
+(DNS in Cloudflare; `docs/architecture.md` §11). IndexNow runs after each deploy.
 
 Work: GitHub issues in this repo, feature branches, PRs.

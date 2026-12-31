@@ -195,8 +195,7 @@ Targets: **Lighthouse ≥ 95** in every category (mobile), **WCAG 2.2 AA**.
 The site counts page views with **cookieless Umami** on our own server
 (`umami.robert-jensen.dk`, website "ponipop.com", id `e6def235-d45a-4778-9ab8-2c28af091b0d`),
 like the other 12f sites. The script tag is in `src/layouts/Base.astro`, with
-`data-domains="ponipop.com"`: it counts nothing on `12fdk.github.io` or `localhost`, so it
-starts counting by itself after the domain switch (§11).
+`data-domains="ponipop.com"`: it counts nothing on `localhost`.
 
 - No cookies, no personal data, no other third-party scripts or fonts.
 - **Umami is never in the app**: the app collects no data (`docs/kids-and-privacy.md` in
@@ -211,19 +210,14 @@ starts counting by itself after the domain switch (§11).
   (check, unit tests, build, link check), uploads `dist/` and deploys to GitHub Pages.
   A failed deploy opens or updates an issue labelled `deploy-failure`.
 - Pages source is "GitHub Actions" (`build_type=workflow`).
-- **Now:** the site lives at the temporary project URL
-  **https://12fdk.github.io/ponipop.com/**. `site.config.mjs` holds that URL; Astro gets
-  `site` and `base` (`/ponipop.com/`) from it, and every link goes through `url()` /
-  `localeUrl()`, so nothing hard-codes the base.
-
-**Switch to ponipop.com** (when DNS is ready):
-
-1. In `site.config.mjs`: `export const SITE_URL = "https://ponipop.com/";` (the one line).
-2. Add `public/CNAME` with `ponipop.com`.
-3. DNS: apex `A`/`AAAA` records to GitHub Pages, `www` `CNAME` to `12fdk.github.io`.
-4. Repo settings → Pages: custom domain `ponipop.com`, then "Enforce HTTPS".
-5. `pnpm test`, merge; the link check confirms every link now starts with `/`.
-6. In App Store Connect, set the privacy policy and support URLs to the new domain.
+- **Address:** https://ponipop.com/ (since 2026-12-31). `site.config.mjs` holds the URL; Astro
+  gets `site` and `base` from it, and every link goes through `url()` / `localeUrl()`.
+- **DNS** (Cloudflare zone `ponipop.com`): apex `A`/`AAAA` to GitHub Pages, `www` `CNAME` to
+  `12fdk.github.io`. GitHub sends `www` to the apex.
+- The custom domain is set in the repo's Pages settings (a workflow deploy ignores the `CNAME`
+  file; `public/CNAME` is there for the IndexNow workflow's fallback).
+- In App Store Connect the privacy policy URL is https://ponipop.com/privacy/ and the support URL
+  https://ponipop.com/support/.
 
 ## 12. IndexNow
 
@@ -231,9 +225,8 @@ Every 12fdk site submits changed URLs to IndexNow (Bing, Yandex, Seznam, Naver, 
 each deploy: `.github/workflows/indexnow.yml` (the shared 12fdk workflow) and the public key
 file `public/b0b687723d7b1c12e407c2dfb52947d1.txt`.
 
-**It skips while the site is on github.io:** the key file must be at the host root, and a
-project URL (`/ponipop.com/`) cannot do that. The workflow exits early when the deployed
-host ends with `.github.io`. After the domain switch (§11) it runs with no change.
+The key file sits at the host root, so it works only on the real domain. The workflow exits early
+when the deployed host ends with `.github.io`.
 
 ## 13. Tests
 
