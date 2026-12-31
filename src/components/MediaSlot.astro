@@ -27,7 +27,11 @@ const artWidths = m && m.kind === "art" ? [...new Set([Math.min(m.src.width, 260
 {
   m?.kind === "screen" ? (
     <figure class:list={["media", "screen", cls]} data-slot={slot}>
-      <Image src={m.src} alt={m.alt} widths={widths.filter((w) => w <= m.src.width)} sizes={sizes} format="webp" quality={72} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} />
+      <Image src={m.src} alt={m.alt} widths={widths.filter((w) => w <= m.src.width)} sizes={sizes} format="webp" quality={72} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} />
+    </figure>
+  ) : m?.kind === "scene" ? (
+    <figure class:list={["media", "scene", cls]} data-slot={slot}>
+      <Image src={m.src} alt={m.alt} widths={widths.filter((w) => w <= m.src.width)} sizes={sizes} format="webp" quality={72} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} />
     </figure>
   ) : m?.kind === "art" ? (
     <figure class:list={["media", "art", cls]} style={`aspect-ratio: ${ratio}`} data-slot={slot}>
@@ -62,6 +66,8 @@ const artWidths = m && m.kind === "art" ? [...new Set([Math.min(m.src.width, 260
     object-position: bottom;
     border-radius: 18px 16px 20px 14px / 16px 20px 14px 18px;
   }
+  /* A picture, not a screenshot: no iPad bezel, so nobody takes it for the running game. */
+  .scene :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: var(--outline) solid var(--line); border-radius: var(--radius); }
   .art { display: grid; place-items: end center; }
   .art :global(img) { width: auto; max-height: 100%; object-fit: contain; filter: drop-shadow(0 6px 0 rgb(74 59 92 / 0.12)); }
   .placeholder {

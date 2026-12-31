@@ -30,11 +30,14 @@ look at it with a parent.
 - **`/privacy/` and `/support/` never move:** App Store Connect will point at them.
 - Every internal link goes through `url()` / `localeUrl()` (`src/lib/`), never a
   hard-coded `/path`, so the site also builds under a base path.
-- Copy goes in `src/content/`, never in components. Logic goes in `src/lib/` with tests.
+- Copy goes in `src/content/` (home page, pages, guides), never in components. Set `updated:` when a
+  page or guide changes: the page, the JSON-LD and the sitemap show it.
+- Placeholder pictures (`docs/media.md`, #41) use `kind: "scene"`, never the iPad frame. Logic goes in `src/lib/` with tests.
 
 ## Commands
 
 ```
+# No pnpm on the spark: use npx pnpm@10.34.5 <command>
 pnpm install
 pnpm dev       # local dev server: http://localhost:4321/
 pnpm preview   # serve the built dist/

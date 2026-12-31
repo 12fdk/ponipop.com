@@ -1,0 +1,55 @@
+---
+/** The four girls, standing on one shared ground line, slightly overlapping (docs/content.md §3, #38). */
+import type { CollectionEntry } from "astro:content";
+import MediaSlot from "../MediaSlot.astro";
+interface Props {
+  data: CollectionEntry<"copy">["data"]["home"]["girls"];
+}
+const { data } = Astro.props;
+// Heights relative to Ida, as in the app (ponipop docs/characters.md §3); data.media is Ida, Mila, Noor, Zoe.
+const heights = [1, 0.89, 0.94, 0.97];
+---
+
+<section class="girls" aria-labelledby="girls-title">
+  <div class="wrap grid">
+    <div class="text">
+      <h2 id="girls-title">{data.title}</h2>
+      <p class="lead">{data.lead}</p>
+      <p>{data.body}</p>
+    </div>
+    <ul class="lineup" role="list">
+      {
+        data.media.map((slot, i) => (
+          <li style={`--h: ${heights[i % heights.length]}`}>
+            <MediaSlot slot={slot} ratio="auto" />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .girls { margin-top: var(--space-6); }
+  .grid { display: grid; gap: var(--space-4); align-items: center; }
+  /* Phones: the girls go first, above the text (like the hero picture). */
+  @media (max-width: 899.98px) {
+    .girls .lineup { order: -1; }
+  }
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+  /* Sized by the width of the line-up (cqi), so all four always fit: about 107 % of it side by side, minus the overlaps. */
+  .lineup {
+    container-type: inline-size;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lineup li + li { margin-inline-start: -2.6cqi; }
+  .lineup :global(.media) { width: auto; }
+  .lineup :global(img) { height: calc(var(--h) * 50cqi); width: auto; max-width: none !important; max-height: none; }
+</style>

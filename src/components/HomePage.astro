@@ -5,10 +5,13 @@ import Hero from "./sections/Hero.astro";
 import Play from "./sections/Play.astro";
 import Parents from "./sections/Parents.astro";
 import Price from "./sections/Price.astro";
+import Places from "./sections/Places.astro";
+import Girls from "./sections/Girls.astro";
+import Facts from "./sections/Facts.astro";
 import Feature from "./sections/Feature.astro";
+import Faq from "./sections/Faq.astro";
 import { getCopy } from "../lib/copy";
-import { localeTag, type Locale } from "../lib/i18n";
-import { appJsonLd } from "../lib/seo";
+import { localeUrl, type Locale } from "../lib/i18n";
 
 interface Props {
   locale: Locale;
@@ -16,15 +19,34 @@ interface Props {
 const { locale } = Astro.props;
 const copy = await getCopy(locale);
 const home = copy.home;
-const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
-<Base title={home.meta.title} description={home.meta.description} locale={locale} jsonLd={[appJsonLd({ url: pageUrl, description: home.meta.description, inLanguage: localeTag[locale] })]}>
-  <!-- Sections in the order of docs/content.md §3 (§3.5, the planned places, is left out: owner, 2026-12-20). -->
+<Base title={home.meta.title} description={home.meta.description} locale={locale}>
+  <!-- Sections in the order of docs/content.md §3. -->
   <Hero data={home.hero} badge={copy.badge.soon} locale={locale} />
   <Play data={home.play} />
   <Feature id="alive" data={home.alive} />
+  <Places data={home.places} />
+  <Girls data={home.girls} />
+  <Feature id="creator" data={home.creator} flip />
+  <Feature id="barn" data={home.barn} />
   <Feature id="stories" data={home.stories} flip night />
   <Parents data={home.parents} locale={locale} />
   <Price data={home.price} />
+  <Facts data={home.facts} />
+  <div class="wrap faq">
+    <Faq data={{ title: home.faq.title, items: copy.faq.items.slice(0, home.faq.count) }} />
+    <a class="more" href={localeUrl(locale, "/support/")}>{home.faq.more}</a>
+  </div>
 </Base>
+
+<style>
+  /* The home FAQ keeps the section rhythm of the rest of the page. */
+  .faq { margin-top: var(--space-6); }
+  .faq :global(.faq) { margin-top: 0; }
+  .more {
+    display: inline-block;
+    margin-top: var(--space-3);
+    font-weight: 600;
+  }
+</style>

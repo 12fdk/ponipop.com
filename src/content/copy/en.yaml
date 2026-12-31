@@ -9,6 +9,8 @@ footer:
   privacy: Privacy
   support: Help and contact
   parents: For parents
+  guides: Guides
+  about: About
   company: © 2026 12F ApS, Denmark
   promise: No ads. No chat. No data collected in the app.
 badge:
@@ -43,8 +45,42 @@ home:
   alive:
     title: A horse that loves you back.
     lead: It nickers when you come near, munches its hay and flicks an ear.
-    body: The horse breathes, blinks and looks around. It bounces when you tap it and shines after a good brush. It is never sad or sick because of your child. A hungry horse just looks at the hay net.
+    body: The horse breathes, blinks and looks around. It bounces when you tap it and shines after a good brush. It can get tired, and a little food, water or love always puts that right. It is never sad or sick because of your child.
     media: alive
+  places:
+    title: Five places to explore.
+    lead: Walk from one to the next, or tap a building in the little city. All five are part of the free game.
+    items:
+      - title: Stable
+        text: Three stalls, a wall of saddles and a hay loft to climb up to.
+        media: place-stable
+      - title: Yard
+        text: A muddy horse, a hose and a lot of foam.
+        media: place-yard
+      - title: Barn
+        text: Milk the cow, gather the eggs, clip a sheep.
+        media: place-barn
+      - title: Paddock
+        text: Let the horses loose and watch them roll in the grass.
+        media: place-paddock
+      - title: Meadow
+        text: Pick flowers, have a picnic and meet the ducks.
+        media: place-meadow
+  girls:
+    title: Four girls to play.
+    lead: Ida, Mila, Noor and Zoe all ride, groom, feed and dress up. Your child can switch between them at any time.
+    body: Zoe uses a wheelchair, and she can do and reach everything the others can.
+    media: [girl-ida, girl-mila, girl-noor, girl-zoe]
+  creator:
+    title: A horse of their own.
+    lead: Horse or pony, coat, markings, mane, eyes and a name.
+    body: Your child picks from pictures, so there is nothing to read. A name can come from a list, a roll of the dice or the keyboard, and it stays on the iPad. No choice is wrong, and everything can be changed later.
+    media: creator
+  barn:
+    title: A barn full of animals.
+    lead: A cow and her calf, hens and chicks, sheep, pigs and a goat that borrows hats.
+    body: Your child can milk the cow, hatch an egg, clip a sheep and fill the mud bath for the pigs. The animals are never ill, hurt or hungry, and nothing goes wrong if nobody comes.
+    media: barn
   stories:
     title: No rules. Just their own stories.
     lead: A birthday in the stable. A ride at sunset. A horse who needs a blanket tonight.
@@ -69,44 +105,71 @@ home:
     more: Read the details for parents
   price:
     title: Free to play. Fair to grow.
-    lead: A free stable to start. Extra places and item packs are one-time buys, for grown-ups only.
+    lead: Five places to start with, all free. Extra places and item packs are one-time buys, for grown-ups only.
     media: price
     tiers:
       - title: Free
-        text: The stable, a horse, a girl and every item needed to care for the horse. More free places are on the way.
+        text: Five places, all four girls, a horse of your child's own and every item needed to care for the horses.
       - title: Pretend coins
         text: Your child earns coins by caring for the horse and spends them in a play shop. Coins are never sold for real money.
       - title: Packs for grown-ups
         text: Extra places and item packs are one-time purchases in the parent area. No subscription. Family Sharing is on.
+  facts:
+    title: Ponipop at a glance
+    rows:
+      - label: What it is
+        value: An open play world about horses and stables, with no levels, score or timers
+      - label: Device
+        value: iPad with iPadOS 17 or later, in landscape
+      - label: Ages
+        value: 6–10
+      - label: Reading
+        value: Not needed to play
+      - label: Internet
+        value: Not needed to play
+      - label: Ads
+        value: None
+      - label: Data
+        value: The app collects none
+      - label: Price
+        value: Free to download, with optional one-time packs for grown-ups
+      - label: Made by
+        value: 12F ApS, Denmark
+      - label: Release
+        value: Coming soon to the App Store
+  faq:
+    title: Quick answers
+    count: 5
+    more: All questions and answers
 faq:
   title: Questions from parents
   # The first N items also show on /parents, with FAQPage JSON-LD there.
-  parents: 6
+  parents: 9
   items:
     - q: What is Ponipop?
-      a: An open play world about horses and stables for iPad. Your child feeds, brushes, dresses and rides horses, and makes up their own stories. There are no levels, no score and no way to lose.
+      a: Ponipop is an open play world about horses and stables for iPad, made for children 6–10. Your child feeds, brushes, dresses and rides horses, looks after a barn full of animals, and makes up their own stories. There are no levels, no score and no way to lose.
     - q: What age is it for?
       a: Children 6–10. It needs no reading, so younger children can play too. In the App Store it will be in the Kids Category, ages 6–8.
-    - q: Does my child need to read?
-      a: No. Everything is pictures, sounds and motion. The only text is in the parent area.
+    - q: Is it free?
+      a: The download is free, with five places, four girls and everything needed to care for the horses. Extra places and item packs are optional one-time purchases for grown-ups. There is no subscription.
     - q: Are there ads?
       a: No. Not now, not later, not ours and not anyone else's.
+    - q: Does it work without internet?
+      a: Yes. The whole game works offline.
+    - q: Does my child need to read?
+      a: No. Everything is pictures, sounds and motion. The animals have names, and your child can give them new ones, but nobody has to. The only other text is in the parent area.
     - q: Does Ponipop collect data about my child?
-      a: No. There is no account, no sign-in and no tracking. The game saves on the iPad. The details are in our privacy policy.
+      a: No. There is no account, no sign-in and no tracking. The game, and any name your child gives an animal, is saved on the iPad. The details are in our privacy policy.
     - q: Can my child talk to strangers?
       a: No. There is no chat and no online play. Two children can play together on the same iPad.
-    - q: Is it free?
-      a: The download is free, with a stable and everything needed to care for the horse. Extra places and item packs are optional one-time purchases for grown-ups. There is no subscription.
     - q: Can my child buy things by accident?
       a: No. Real purchases are only in the parent area, behind a parental gate, and then Apple asks for confirmation too. In play, your child only uses pretend coins, which cannot be bought.
     - q: What are the coins?
       a: Pretend money. Your child earns coins by caring for the horse and finding them in the world, and spends them on new things in a play shop. Coins are never sold for real money.
-    - q: Does it work without internet?
-      a: Yes. The whole game works offline.
     - q: Which iPads does it run on?
       a: Any iPad with iPadOS 17 or later. It is made for iPad in landscape. There is no iPhone version.
     - q: Will there be more horses and places?
-      a: Yes. More places and horses are planned, as free updates and as optional packs. We do not promise dates.
+      a: Yes. More places are planned, as free updates and as optional packs. We do not promise dates.
 notFound:
   meta:
     title: Page not found – Ponipop

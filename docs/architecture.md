@@ -34,16 +34,17 @@ astro.config.mjs           site/base from SITE_URL, sitemap
 src/
   content.config.ts        content collections and their schemas (§6)
   content/copy/en.yaml     every word of the home page, nav, footer, 404 (one file per locale)
-  content/pages/en/*.md    text pages: parents, privacy, support
+  content/pages/en/*.md    text pages: parents, privacy, support, about
+  content/guides/en/*.md   guides (issue #39): choosing, ads, offline
   assets/media/            images, by slot name (§7)
   styles/tokens.css        design tokens from DESIGN.md (§4)
   styles/global.css        base styles, .sticker, .shelf, reduced motion
   layouts/Base.astro       <head> (meta, OG, canonical, JSON-LD), header, main, footer
-  components/              HomePage, ContentPage, SiteHeader, SiteFooter, MediaSlot,
+  components/              HomePage, ContentPage, GuidePage, SiteHeader, SiteFooter, MediaSlot,
                            StickerButton, AppStoreBadge
-  components/sections/     Hero, Play, Feature, Parents, Price, Faq
-  lib/                     url.ts, i18n.ts, copy.ts, app.ts, seo.ts (+ *.test.ts)
-  pages/                   index, parents/, privacy/, support/, 404, robots.txt.ts
+  components/sections/     Hero, Play, Feature, Places, Girls, Facts, Parents, Price, Faq
+  lib/                     url.ts, i18n.ts, copy.ts, app.ts, seo.ts, llms.ts, site.dates.mjs (+ *.test.ts)
+  pages/                   index, parents/, guides/, about/, privacy/, support/, 404, robots.txt.ts, llms.txt.ts, site.webmanifest.ts
 scripts/check-links.mjs    link check of dist/
 public/                    favicon, IndexNow key file
 .github/workflows/         deploy.yml, indexnow.yml
@@ -57,10 +58,13 @@ Logic lives in `src/lib/` as plain TypeScript, so it is tested without a browser
 |---|---|---|
 | `/` | `pages/index.astro` → `components/HomePage.astro` | The home page, sections below |
 | `/parents/` | `content/pages/en/parents.md` | Safety, privacy, what the child does, price model, in full |
+| `/guides/` | `pages/guides/index.astro` | The guide index: every guide as a heading link with its description |
+| `/guides/<slug>/` | `pages/guides/[slug].astro` → `components/GuidePage.astro` | A guide: answer first, body, sources, related guides (issue #39) |
+| `/about/` | `content/pages/en/about.md` | Who makes Ponipop: 12F ApS, the rules, how it earns money |
 | `/privacy/` | `content/pages/en/privacy.md` | Privacy policy of the app **and** the site. App Store Connect will point here: never move it |
 | `/support/` | `content/pages/en/support.md` | Help, restore purchases, contact |
 | `404.html` | `pages/404.astro` | Not in the sitemap, `noindex` |
-| `/robots.txt`, `/sitemap-index.xml` | generated | |
+| `/robots.txt`, `/sitemap-index.xml`, `/llms.txt`, `/site.webmanifest` | generated | robots.txt is open to all crawlers and names `/llms.txt`; llms.txt is the Markdown summary for language models (src/lib/llms.ts) |
 
 Home page sections, in the order of `docs/content.md` §3 (each a component in
 `components/sections/`):
@@ -70,10 +74,15 @@ Home page sections, in the order of `docs/content.md` §3 (each a component in
 | Hero | `Hero` | What Ponipop is in one look: headline, three tags, App Store badge, link to /parents, the big picture |
 | What your child does | `Play` | Four play tiles (feed, groom, dress, ride) standing on a wooden shelf |
 | The horse is alive | `Feature` | Picture + text |
+| Five places to explore | `Places` | A Sky Blue band with Hills edges: five buildings (stable, yard, barn, paddock, meadow) in one row on the hill; a scroll-snap strip on phones |
+| Four girls to play | `Girls` | The four girls (Ida, Mila, Noor, Zoe) on one ground line, slightly overlapping, next to the text |
+| A horse of their own | `Feature` (`flip`) | The horse creator: picture + text |
+| A barn full of animals | `Feature` | The barn life: picture + text |
 | Your own stories | `Feature` (`flip night`) | Picture + text on a Lavender evening band |
-| A growing horse world | — | Left out until places ship (owner, 2026-12-20). The `World` strip of #1 is in git history (commit 49d8d7d) |
 | Made for parents to trust | `Parents` | The promises, calm Ink Plum on Cream, link to /parents |
 | Price, plainly | `Price` | Free, play coins, packs for parents (no prices yet), the shop screenshot; App Store badge |
+| Ponipop at a glance | `Facts` | A plain table of facts (device, ages, reading, internet, ads, data, price, made by, release) |
+| Quick answers | `Faq` + link | The first five FAQ items, then a link to /support |
 
 The FAQ (`Faq`, `docs/content.md` §7) is on `/support/` with FAQPage JSON-LD
 (`<ContentPage faq />`).
@@ -108,7 +117,8 @@ To add a language (example: Danish):
 
 1. Add `"da"` to `locales` and `localeTag` in `src/lib/i18n.ts`.
 2. Add `src/content/copy/da.yaml` (same keys as `en.yaml`; the schema fails the build on a
-   missing key) and `src/content/pages/da/{parents,privacy,support}.md`.
+   missing key), `src/content/pages/da/{parents,privacy,support,about}.md` and
+   `src/content/guides/da/*.md`.
 3. Add `src/pages/da/index.astro` (`<HomePage locale="da" />`) and
    `src/pages/da/<slug>/index.astro` (`<ContentPage locale="da" slug="<slug>" />`).
 4. Add a language switch to `SiteHeader` and `hreflang` links in `Base.astro` (not built
@@ -127,8 +137,14 @@ Copy lives apart from layout, in Astro content collections (`src/content.config.
   10–60, descriptions 50–160 characters).
 - **`pages`**: one Markdown file per text page and locale, front matter `title`,
   `description`, `heading`, optional `draft` (a visible note; the privacy policy has one
-  until the owner signs it off). Root links (`/privacy/`) get the base path from
+  until the owner signs it off), optional `media`, optional `updated` (shown as
+  "Updated 31 December 2026" at the end of the page, UTC, in English; set on /parents/
+  and /support/, not on /privacy/). Root links (`/privacy/`) get the base path from
   `linksWithBase()` in `src/lib/url.ts`.
+- **`guides`**: one Markdown file per guide and locale (`content/guides/en/*.md`), front
+  matter `title`, `description`, `heading`, `answer` (one paragraph, 40–70 words, shown
+  first in larger type), `media`, `published`, `updated`, `sources` (label + URL, linked
+  in a "Sources" list) and `related` (slugs of other guides).
 
 The schemas are in `src/lib/copy-schema.ts`, so Vitest checks the copy files too. The words
 come from `docs/content.md` (issue #7 wired them in); its §1 stays the source of facts.
@@ -181,14 +197,22 @@ Targets: **Lighthouse ≥ 95** in every category (mobile), **WCAG 2.2 AA**.
 
 ## 9. SEO
 
-- Every page: `<title>`, description, canonical, Open Graph, Twitter card (`Base.astro`).
-- JSON-LD (`src/lib/seo.ts`): `MobileApplication` on the home page (iPadOS, game, free
-  offer, publisher 12f ApS) and `FAQPage` on `/support/`.
+- Every page: `<title>`, description, canonical, Open Graph, Twitter card, a theme colour
+  and a web manifest (`Base.astro`). Indexable pages carry `robots: index, follow,
+  max-image-preview:large`; the 404 stays `noindex`. Guides use `og:type article`.
+- **JSON-LD** (`src/lib/seo.ts`): one `@graph` per page. It holds the organization
+  (12F ApS), the WebSite, the WebPage (a FAQPage on /parents/ and /support/ with the FAQ as
+  `mainEntity`), the app (`MobileApplication` + `VideoGame`: iPad, ages 6–10, the safety
+  features, no download URL until `APP_LIVE`), a BreadcrumbList on every page but home and
+  404, and an Article on the guides. Every `@id` resolves inside the graph; the base URL
+  comes from `SITE_URL` (site.config.mjs) only. `<` is escaped in the JSON.
 - **App Store:** app ID `6849658986` (`src/lib/app.ts`). `APP_LIVE = false`: the badge is a
   placeholder with no link, and JSON-LD has no `downloadUrl`. When the app is live:
   set `APP_LIVE = true`, add Apple's official badge SVG to `public/badges/`, render it in
   `AppStoreBadge.astro`, and add the Smart App Banner meta to `Base.astro`.
-- Sitemap from `@astrojs/sitemap` (404 left out); `robots.txt` names it.
+- Sitemap from `@astrojs/sitemap` (404 left out), with `lastmod` from each page's `updated`
+  front matter (`src/lib/site.dates.mjs`); pages without a date get none. `robots.txt` names
+  it and `/llms.txt`.
 
 ## 10. Analytics: cookieless Umami (owner, 2026-12-20)
 

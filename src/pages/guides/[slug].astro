@@ -1,0 +1,16 @@
+---
+import { getCollection } from "astro:content";
+import GuidePage from "../../components/GuidePage.astro";
+
+export async function getStaticPaths() {
+  const guides = await getCollection("guides", ({ id }) => id.startsWith("en/"));
+  return guides.map((g) => {
+    const slug = g.id.split("/").pop()!;
+    return { params: { slug }, props: { locale: "en" as const, slug } };
+  });
+}
+
+const { locale, slug } = Astro.props;
+---
+
+<GuidePage locale={locale} slug={slug} />
