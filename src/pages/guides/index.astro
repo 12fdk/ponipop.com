@@ -1,0 +1,35 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import MediaSlot from "../../components/MediaSlot.astro";
+import { localeUrl } from "../../lib/i18n";
+
+const guides = (await getCollection("guides", ({ id }) => id.startsWith("en/")))
+  .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
+---
+
+<Base title="Guides for parents of young horse lovers" description="Short, honest guides for parents choosing iPad games: horse games, ads, and offline play. What to check, and where to look." breadcrumb={[{ name: "Home", url: localeUrl("en", "/") }, { name: "Guides", url: localeUrl("en", "/guides/") }]}>
+  <article class="wrap page">
+    <h1>Guides for parents</h1>
+    <p class="lead">Short, honest guides for the questions parents ask before they download a game.</p>
+    <ul class="list">
+      {guides.map((g) => (
+        <li>
+          <h2><a href={localeUrl("en", `/guides/${g.id.split("/").pop()}/`)}>{g.data.title}</a></h2>
+          <p>{g.data.description}</p>
+        </li>
+      ))}
+    </ul>
+    <MediaSlot slot="page-guides" ratio="1/1" class="dog" />
+  </article>
+</Base>
+
+<style>
+  .page { padding-top: var(--space-5); max-width: 760px; }
+  .lead { margin-bottom: var(--space-4); }
+  .list { margin: 0; padding: 0; list-style: none; }
+  .list li { padding-block: var(--space-2); border-bottom: 2px solid var(--line); }
+  .list h2 { font-size: var(--step-1); margin: 0 0 0.3rem; }
+  .list p { margin: 0; }
+  .dog { max-width: 220px; margin-top: var(--space-4); }
+</style>

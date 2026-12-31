@@ -6,6 +6,7 @@ media: page-support
 contact:
   label: Email support
   email: support@12f.dk
+updated: 2026-12-31
 ---
 
 Most answers are below. If not, write to us. A real person answers.

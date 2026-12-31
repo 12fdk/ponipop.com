@@ -7,8 +7,7 @@ import Parents from "./sections/Parents.astro";
 import Price from "./sections/Price.astro";
 import Feature from "./sections/Feature.astro";
 import { getCopy } from "../lib/copy";
-import { localeTag, type Locale } from "../lib/i18n";
-import { appJsonLd } from "../lib/seo";
+import type { Locale } from "../lib/i18n";
 
 interface Props {
   locale: Locale;
@@ -16,10 +15,9 @@ interface Props {
 const { locale } = Astro.props;
 const copy = await getCopy(locale);
 const home = copy.home;
-const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
-<Base title={home.meta.title} description={home.meta.description} locale={locale} jsonLd={[appJsonLd({ url: pageUrl, description: home.meta.description, inLanguage: localeTag[locale] })]}>
+<Base title={home.meta.title} description={home.meta.description} locale={locale}>
   <!-- Sections in the order of docs/content.md §3 (§3.5, the planned places, is left out: owner, 2026-12-20). -->
   <Hero data={home.hero} badge={copy.badge.soon} locale={locale} />
   <Play data={home.play} />

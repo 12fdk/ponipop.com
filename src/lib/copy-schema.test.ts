@@ -30,5 +30,5 @@ describe("page schema", () => {
   });
   it("puts the support email in a contact button on /support", () => expect(frontMatter("support.md").contact.email).toBe("support@12f.dk"));
   it("marks the privacy policy as a draft", () => expect(frontMatter("privacy.md").draft).toBeTruthy());
-  it("has the parents, privacy and support pages", () => expect(pages.sort()).toEqual(["parents.md", "privacy.md", "support.md"]));
+  it("has the parents, privacy, support and about pages", () => expect(pages.sort()).toEqual(["about.md", "parents.md", "privacy.md", "support.md"]));
 });

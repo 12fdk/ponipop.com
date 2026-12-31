@@ -114,16 +114,19 @@ website copy that the plan links to.
 ```
 /            Home (one page, sections in §3)
 /parents     For parents: safety, money, what your child does (§4)
+/guides      Guide index: horse games, ads, offline play (issue #39)
+/guides/<slug>  One guide: the answer first, then the body, sources, related guides
+/about       Who makes Ponipop: 12F ApS, the rules, how it earns money
 /privacy     Privacy policy: the app and the site (§5, draft)
 /support     Help, FAQ, contact (§6, FAQ in §7)
 ```
 
 Header: logo (left) · "For parents" · "Support" · App Store badge or
 "Coming soon" sticker (right).
-Footer: "For parents" · "Privacy" · "Support" · "© 2026 12f ApS" ·
+Footer: "For parents" · "Guides" · "About" · "Privacy" · "Support" · "© 2026 12f ApS" ·
 one line: "No ads. No chat. No data collected."
 
-No other pages at launch. English only for now (owner, 2026-12-20); Danish maybe later.
+English only for now (owner, 2026-12-20); Danish maybe later.
 
 ## 3. Home page
 

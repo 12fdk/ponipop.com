@@ -5,7 +5,7 @@ import { Image } from "astro:assets";
 import logo from "../assets/brand/logo.webp";
 interface Props {
   locale: Locale;
-  footer: { privacy: string; support: string; parents: string; company: string; promise: string };
+  footer: { privacy: string; support: string; parents: string; guides: string; about: string; company: string; promise: string };
 }
 const { locale, footer } = Astro.props;
 ---
@@ -17,6 +17,8 @@ const { locale, footer } = Astro.props;
     <nav aria-label="Footer">
       <ul>
         <li><a href={localeUrl(locale, "/parents/")}>{footer.parents}</a></li>
+        <li><a href={localeUrl(locale, "/guides/")}>{footer.guides}</a></li>
+        <li><a href={localeUrl(locale, "/about/")}>{footer.about}</a></li>
         <li><a href={localeUrl(locale, "/privacy/")}>{footer.privacy}</a></li>
         <li><a href={localeUrl(locale, "/support/")}>{footer.support}</a></li>
       </ul>

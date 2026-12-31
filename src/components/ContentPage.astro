@@ -8,7 +8,6 @@ import StickerButton from "./StickerButton.astro";
 import { media } from "../lib/media";
 import type { Locale } from "../lib/i18n";
 import { getCopy } from "../lib/copy";
-import { faqJsonLd } from "../lib/seo";
 import { linksWithBase } from "../lib/url";
 
 interface Props {
@@ -25,9 +24,13 @@ const html = linksWithBase(entry.rendered?.html ?? "", import.meta.env.BASE_URL)
 const art = entry.data.media ? media[entry.data.media] : undefined;
 const contact = entry.data.contact;
 const faqItems = faq === "all" ? copy.faq.items : faq === "parents" ? copy.faq.items.slice(0, copy.faq.parents) : [];
+const updated = entry.data.updated;
+const updatedLine = updated
+  ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(updated)
+  : "";
 ---
 
-<Base title={entry.data.title} description={entry.data.description} locale={locale} jsonLd={faqItems.length ? [faqJsonLd(faqItems)] : []}>
+<Base title={entry.data.title} description={entry.data.description} locale={locale} faq={faqItems} updated={updated}>
   <article class="wrap page">
     <header class="head">
       <div>
@@ -39,6 +42,7 @@ const faqItems = faq === "all" ? copy.faq.items : faq === "parents" ? copy.faq.i
     {entry.data.draft && <p class="draft" role="note">{entry.data.draft}</p>}
     <Fragment set:html={html} />
     {faqItems.length > 0 && <Faq data={{ title: copy.faq.title, items: faqItems }} />}
+    {updated && <p class="updated"><time datetime={updated.toISOString().slice(0, 10)}>Updated {updatedLine}</time></p>}
   </article>
 </Base>
 
@@ -67,4 +71,5 @@ const faqItems = faq === "all" ? copy.faq.items : faq === "parents" ? copy.faq.i
     border: var(--outline) dashed var(--line);
     border-radius: var(--radius-sm);
   }
+  .updated { margin-top: var(--space-4); font-size: var(--step--1); opacity: 0.85; }
 </style>

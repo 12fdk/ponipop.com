@@ -3,6 +3,7 @@ title: Is Ponipop safe? A guide for parents
 description: No ads, no chat, no account, no data collected. Purchases behind a parental gate. What your child does and what it costs.
 heading: What parents should know
 media: page-parents
+updated: 2026-12-31
 ---
 
 Ponipop is a quiet, safe place to play with horses. Here is exactly what is in it, and what is not.
@@ -55,4 +56,4 @@ Ponipop has no rewards for coming back and no reason to keep playing past the po
 
 Ponipop will be in the App Store's Kids Category, for ages 6–8, which means Apple checks it against strict rules on ads, data and links. Children up to 10 enjoy it too.
 
-Questions? See the answers below, read the [privacy policy](/privacy/) or go to [help and contact](/support/).
+Questions? See the answers below, read the [privacy policy](/privacy/) or go to [help and contact](/support/). If you are choosing a game, our [guides](/guides/) cover horse games, ads and offline play.
